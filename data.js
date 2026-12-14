@@ -6,6 +6,9 @@
 var TRIP = {
   title: 'Неаполь 18–21.12',
 
+  // Сонце в Неаполі 18–21.12 (NOAA): схід ~7:22, захід 16:37, кінець громадянських сутінків 17:08
+  sun: { rise: '7:22', set: '16:37', dark: '17:08' },
+
   points: {
     nap:       [40.8860, 14.2908, 'Аеропорт, Sixt (24/7)'],
     morelli:   [40.832796, 14.243351, 'Parking Quick Morelli — критий, ключі у вас'],
@@ -76,7 +79,7 @@ var TRIP = {
       { p: 'fuga', t: '18:00', m: 'walk' },
       { p: 'augusteo', t: '18:10', m: 'fun' },
       { p: 'soldino', t: '19:00', m: 'walk' },
-      { p: 'morelli', t: '20:30', m: 'walk' },
+      { p: 'morelli', t: '20:30', m: 'walk', note: 'Темно: йдіть людною Via Chiaia → Piazza dei Martiri, не провулками. Або таксі, ~5 хв.' },
       { p: 'nola', t: '21:10', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв. Виїзд тим самим шляхом: Galleria della Vittoria → Via Acton → Via Marina.' }
     ]},
 
@@ -94,7 +97,7 @@ var TRIP = {
       { p: 'augusteo', t: '15:45', m: 'walk' },
       { p: 'fuga', t: '15:55', m: 'fun' },
       { p: 'elmo', t: '16:20', m: 'walk', note: 'Захід сонця ~16:40.' },
-      { p: 'belv', t: '17:20', m: 'walk', note: 'До вечері ~2 год вільного часу (Via Scarlatti / Via Luca Giordano — пішохідні, шопінг).' },
+      { p: 'belv', t: '17:20', m: 'walk', note: 'До вечері ~2 год. Після заходу ви у Vomero — спокійний район; Via Scarlatti / Via Luca Giordano — пішохідні, людні, шопінг.' },
       { p: 'vanv', t: '19:30', m: 'walk' },
       { p: 'kerbaker', t: '21:00', m: 'walk' },
       { p: 'nola', t: '21:40', m: 'car', via: ['vomero9b'], note: 'Через Tangenziale, ~40 хв.' }
@@ -113,12 +116,12 @@ var TRIP = {
       { p: 'chiara', t: '15:50', m: 'walk', note: 'Клуатр до 17:00.' },
       { p: 'gregorio', t: '16:20', m: 'walk' },
       { p: 'gennaro', t: '16:45', m: 'walk', note: 'Відкрито 14:30–18:30.' },
-      { p: 'elmo', t: '17:30', m: 'taxi', note: 'Таксі (таксі можна в ZTL). Sant’Elmo до 18:30 — лишається ~1 год; можна одразу на Belvedere.' },
+      { p: 'elmo', t: '17:30', m: 'taxi', note: 'Таксі (таксі можна в ZTL). Уже сутінки: викличте через застосунок (напр. itTaxi) до входу в Duomo, не ловіть на вулиці. Sant’Elmo до 18:30 — ~1 год; можна одразу на Belvedere.' },
       { p: 'belv', t: '18:10', m: 'walk' },
       { p: 'fuga', t: '18:30', m: 'walk' },
       { p: 'augusteo', t: '18:40', m: 'fun' },
       { p: 'soldino', t: '19:00', m: 'walk' },
-      { p: 'morelli', t: '20:30', m: 'walk' },
+      { p: 'morelli', t: '20:30', m: 'walk', note: 'Темно: йдіть людною Via Chiaia → Piazza dei Martiri, не провулками. Або таксі, ~5 хв.' },
       { p: 'nola', t: '21:10', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв, тим самим шляхом через Via Marina.' }
     ]},
 
@@ -134,7 +137,7 @@ var TRIP = {
       { p: 'ravpark', t: '13:50', m: 'car', opt: true, note: 'Опціонально Равелло.' },
       { p: 'cimbrone', t: '14:00', m: 'walk', opt: true },
       { p: 'ravpark', t: '15:30', m: 'walk', opt: true },
-      { p: 'nola', t: '16:00', m: 'car', via: ['vietri'], note: 'Через Vietri / Салерно (без Равелло — так само з Luna Rossa). Виїзд до 16:00, захід сонця 16:40.' }
+      { p: 'nola', t: '16:00', m: 'car', via: ['vietri'], note: 'Через Vietri / Салерно (без Равелло — так само з Luna Rossa). Краще виїхати о 15:30: захід о 16:37, серпантин SS163 до Vietri — засвітла.' }
     ]},
 
     { id: 'sun', tab: 'Нд Позітано+Сорренто', date: 'Нд 20.12', steps: [
