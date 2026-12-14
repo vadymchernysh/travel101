@@ -1,7 +1,7 @@
 // Service worker: застосунок і маршрути працюють без інтернету.
 // Файли застосунку — спершу мережа, потім кеш (щоб оновлені маршрути доходили на телефон).
 // Leaflet — з кешу. Тайли карти — з кешу, інакше з мережі; кеш тайлів обмежено.
-const VERSION = 'napoli-v3';
+const VERSION = 'napoli-v4';
 const APP = ['./', './index.html', './data.js', './routes.geojson', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 const LIB = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];

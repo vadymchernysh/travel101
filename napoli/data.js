@@ -54,7 +54,6 @@ var TRIP = {
     actonOut: [40.836965, 14.253601],  // Via Ammiraglio Acton, у бік порту
     voltaOut: [40.846146, 14.278783],  // Via Alessandro Volta (продовження Via Marina) → A3
     vomero9:  [40.846223, 14.216086],  // Tangenziale, виїзд 9 Vomero
-    vomero9b: [40.843268, 14.215088],  // Tangenziale, в'їзд Vomero у бік аеропорту
     capodim:  [40.866841, 14.244290],  // Tangenziale біля виїзду 5 Capodimonte
     vietri:   [40.6722, 14.7286],      // Vietri sul Mare (повернення через Салерно)
     ss145:    [40.693540, 14.495880],  // SS145 Sorrentina, Кастелламмаре
@@ -101,7 +100,7 @@ var TRIP = {
       { p: 'belv', t: '17:20', m: 'walk', note: 'До вечері ~2 год. Після заходу ви у Vomero — спокійний район; Via Scarlatti / Via Luca Giordano — пішохідні, людні, шопінг.' },
       { p: 'vanv', t: '19:30', m: 'walk' },
       { p: 'kerbaker', t: '21:00', m: 'walk' },
-      { p: 'nola', t: '21:40', m: 'car', via: ['vomero9b'], note: 'Через Tangenziale, ~40 хв.' }
+      { p: 'nola', t: '21:40', m: 'car', note: 'Через Tangenziale (в’їзд Arenella) → A1/A16 → Нола, ~40 хв.' }
     ]},
 
     { id: 'pt-c', tab: 'Пт + центр', date: 'Пт 18.12', steps: [
@@ -143,7 +142,7 @@ var TRIP = {
 
     { id: 'sun', tab: 'Нд Позітано+Сорренто', date: 'Нд 20.12', steps: [
       { p: 'nola', t: '8:30' },
-      { p: 'mandara', t: '10:00', m: 'car', via: ['ss145', 'meta', 'ss163'], alt: 'liparlati', note: 'A30 → A3 → Castellammare → SS145 → Meta → SS163.' },
+      { p: 'mandara', t: '10:00', m: 'car', via: ['ss145', 'meta', 'ss163'], alt: 'liparlati', note: 'Найшвидше за ORS: місцевими дорогами повз Везувій → Castellammare → SS145 → Meta → SS163, ~1 год 25 хв. Через A30 → A3 не швидше.' },
       { p: 'spiaggia', t: '10:15', m: 'walk' },
       { p: 'mandara', t: '14:15', m: 'walk' },
       { p: 'lauro', t: '14:45', m: 'car', via: ['ss163', 'meta', 'aranci'], note: 'Під’їзд через Via degli Aranci → Via Correale, не через Piazza Tasso. Різдвяна ZTL Сорренто в неділю: 10–13 і з 19:30.' },
