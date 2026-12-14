@@ -23,6 +23,14 @@
 
 Settings → Pages → Build and deployment → Source: **Deploy from a branch**, Branch: **main**, папка **/(root)** → Save.
 
+## Відкрити з телефона
+
+https://vadymchernysh.github.io/napoli/ — або QR-код:
+
+![QR](qr.png)
+
+У Safari: «Поділитися» → «На початковий екран».
+
 ## Що де лежить
 
 | Файл | Що в ньому |
