@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Неаполь 18–21.12</title>
-<meta name="description" content="Маршрути поїздки до Неаполя та узбережжя Амальфі 18–21 грудня: карта, кроки, ZTL.">
+<title>Неаполь</title>
+<meta name="description" content="Маршрути поїздки до Неаполя та узбережжя Амальфі: карта, кроки, ZTL.">
 <meta name="theme-color" content="#0d3b66" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1622" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -121,7 +121,7 @@ body.full .fab{opacity:0;pointer-events:none}
 <button class="fab" id="fit" aria-label="Показати весь маршрут" title="Весь маршрут"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <button class="fab" id="locate" aria-label="Де я" title="Де я"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 <section id="sheet" aria-label="Кроки маршруту">
-  <div id="grab" role="button" tabindex="0" aria-label="Потягніть або торкніться, щоб розгорнути список"><h1 id="dayTitle">Неаполь 18–21.12</h1><p id="daySum"></p></div>
+  <div id="grab" role="button" tabindex="0" aria-label="Потягніть або торкніться, щоб розгорнути список"><h1 id="dayTitle">Неаполь</h1><p id="daySum"></p></div>
   <div id="nav"><button id="prev" aria-label="Попередній крок">◀</button><button id="mid"></button><button id="next" aria-label="Наступний крок">▶</button></div>
   <ol id="list"></ol>
 </section>
@@ -267,7 +267,7 @@ function render(dayId) {
   drawMap();
 
   // список
-  $('dayTitle').textContent = `${day.date} · ${day.tab}`;
+  $('dayTitle').textContent = day.tab;
   $('daySum').textContent = `${day.steps.length} кроків · ${day.steps[0].t}–${day.steps.at(-1).t}` + (carKm ? ` · за кермом ≈ ${Math.round(carKm)} км, ${carMin} хв` : '');
   let sunShown = false;
   const items = day.steps.map((s, i) => {

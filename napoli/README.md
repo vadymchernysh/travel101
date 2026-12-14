@@ -1,4 +1,4 @@
-# Неаполь 18–21.12
+# Неаполь
 
 Мобільний веб-застосунок (PWA) з маршрутами поїздки: карта, кроки по днях, ZTL, кнопки «Відкрити в Google Maps».
 Статичний сайт без бекенда та без збірки: `index.html` + `data.js` + `routes.geojson`.
@@ -52,5 +52,5 @@ node tools/ztl-from-osm.mjs tools/src/overpass-ztl.json > tools/src/ztl.osm.json
 
 - Межі ZTL Неаполя: OpenStreetMap (relations 19164566, 19164565, 19164567, 19164564), © учасники OpenStreetMap, ODbL.
 - Розклад ZTL Morelli–Filangieri–Mille: [comune.napoli.it](https://www.comune.napoli.it/ztl-morelli-filangieri-mille).
-- Різдвяна ZTL Сорренто (7.12–6.01; у свята 10–13 і з 19:30): [ilmattino.it](https://www.ilmattino.it/napoli/area_metropolitana/ztl_di_natale_centro_di_sorrento-9933357.html).
+- Різдвяна ZTL Сорренто (у свята 10–13 і з 19:30): [ilmattino.it](https://www.ilmattino.it/napoli/area_metropolitana/ztl_di_natale_centro_di_sorrento-9933357.html).
 - Маршрути: [openrouteservice.org](https://openrouteservice.org).

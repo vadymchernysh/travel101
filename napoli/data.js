@@ -1,12 +1,12 @@
-// Дані поїздки «Неаполь 18–21.12.2026».
+// Дані поїздки «Неаполь».
 // Точки: [lat, lng, "назва"]. Кроки: p — точка, t — час, m — як дістатися до неї
 // (car — машина, walk — пішки, fun — фунікулер, taxi — таксі), via — проміжні точки для машини
 // (ті самі йдуть і в ORS, і в посилання Google Maps), alt — запасна точка, opt — необов'язковий крок.
 // Геометрію ZTL наприкінці файлу згенеровано з OpenStreetMap: node tools/ztl-from-osm.mjs
 var TRIP = {
-  title: 'Неаполь 18–21.12',
+  title: 'Неаполь',
 
-  // Сонце в Неаполі 18–21.12 (NOAA): схід ~7:22, захід 16:37, кінець громадянських сутінків 17:08
+  // Сонце в Неаполі в дні поїздки (NOAA): схід ~7:22, захід 16:37, кінець громадянських сутінків 17:08
   sun: { rise: '7:22', set: '16:37', dark: '17:08' },
 
   points: {
@@ -63,7 +63,7 @@ var TRIP = {
   },
 
   days: [
-    { id: 'pt-a', tab: 'Пт А · Morelli', date: 'Пт 18.12', steps: [
+    { id: 'pt-a', tab: 'Пт А · Morelli', steps: [
       { p: 'nap', t: '12:00', note: 'Стійка Sixt — у залі прильоту. Авто видають на паркінгу Sixt / P3, ідіть за знаками «SIXT parking».' },
       { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр. ZTL Morelli у п’ятницю не діє. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
       { p: 'porzio', t: '13:10', m: 'walk', note: 'Обід, кухня до 16:00.' },
@@ -83,7 +83,7 @@ var TRIP = {
       { p: 'nola', t: '21:10', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв. Виїзд тим самим шляхом: Galleria della Vittoria → Via Acton → Via Marina.' }
     ]},
 
-    { id: 'pt-b', tab: 'Пт Б · Vomero', date: 'Пт 18.12', steps: [
+    { id: 'pt-b', tab: 'Пт Б · Vomero', steps: [
       { p: 'nap', t: '12:00', note: 'Стійка Sixt — у залі прильоту. Авто видають на паркінгу Sixt / P3, ідіть за знаками «SIXT parking».' },
       { p: 'kerbaker', t: '12:40', m: 'car', via: ['capodim', 'vomero9'], alt: 'gepark', note: 'Tangenziale → виїзд 9 Vomero, НЕ через центр. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
       { p: 'fuga', t: '12:45', m: 'walk', note: 'Пішки ~2 хв.' },
@@ -103,7 +103,7 @@ var TRIP = {
       { p: 'nola', t: '21:40', m: 'car', note: 'Через Tangenziale (в’їзд Arenella) → A1/A16 → Нола, ~40 хв.' }
     ]},
 
-    { id: 'pt-c', tab: 'Пт + центр', date: 'Пт 18.12', steps: [
+    { id: 'pt-c', tab: 'Пт + центр', steps: [
       { p: 'nap', t: '12:00', note: 'Варіант А + історичний центр між Galleria і Sant’Elmo.' },
       { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
       { p: 'porzio', t: '13:10', m: 'walk', note: 'Обід, кухня до 16:00.' },
@@ -125,7 +125,7 @@ var TRIP = {
       { p: 'nola', t: '21:10', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв, тим самим шляхом через Via Marina.' }
     ]},
 
-    { id: 'sat', tab: 'Сб Амальфі', date: 'Сб 19.12', steps: [
+    { id: 'sat', tab: 'Сб Амальфі', steps: [
       { p: 'nola', t: '8:30' },
       { p: 'vietripark', t: '9:25', m: 'car', note: 'A30 → Салерно → Vietri.' },
       { p: 'vietri', t: '9:30', m: 'walk', note: 'Коротка зупинка: кераміка, вид на узбережжя.' },
@@ -140,7 +140,7 @@ var TRIP = {
       { p: 'nola', t: '16:00', m: 'car', via: ['vietri'], note: 'Через Vietri / Салерно (без Равелло — так само з Luna Rossa). Краще виїхати о 15:30: захід о 16:37, серпантин SS163 до Vietri — засвітла.' }
     ]},
 
-    { id: 'sun', tab: 'Нд Позітано+Сорренто', date: 'Нд 20.12', steps: [
+    { id: 'sun', tab: 'Нд Позітано+Сорренто', steps: [
       { p: 'nola', t: '8:30' },
       { p: 'mandara', t: '10:00', m: 'car', via: ['ss145', 'meta', 'ss163'], alt: 'liparlati', note: 'Найшвидше за ORS: місцевими дорогами повз Везувій → Castellammare → SS145 → Meta → SS163, ~1 год 25 хв. Через A30 → A3 не швидше.' },
       { p: 'spiaggia', t: '10:15', m: 'walk' },
@@ -151,7 +151,7 @@ var TRIP = {
       { p: 'nola', t: '18:00', m: 'car', note: 'Виїхати до 19:30 (ZTL Сорренто), у Нолі ~19:30. Дорогою заправитися до повного.' }
     ]},
 
-    { id: 'mon', tab: 'Пн', date: 'Пн 21.12', steps: [
+    { id: 'mon', tab: 'Пн', steps: [
       { p: 'nola', t: '4:45' },
       { p: 'sixtp3', t: '5:30', m: 'car', note: 'Повернути авто з повним баком. Їдьте за знаками «SIXT parking»; у неробочий час — паркінг P3: від автобусної зупинки Terminal 2 прямо до кільця, в’їзд у P3 ліворуч. Ключі — за інструкцією Sixt для повернення 24/7.' }
     ]}
@@ -161,7 +161,7 @@ var TRIP = {
   ztl: [
     { osm: 'relation/19164566', name: 'ZTL Centro Antico', short: 'пн–пт 9–17, сб 10–14', hours: 'пн–пт 9–17, сб 10–14', avoid: 'always' },
     { osm: 'relation/19164565', name: 'ZTL Tarsia–Pignasecca–Dante', short: 'пн–пт 9–18', hours: 'пн–пт 9–18', avoid: 'always' },
-    { osm: 'relation/19164567', name: 'ZTL Morelli–Filangieri–Mille', short: 'сб–нд 10–14, 16–20 (8.12–6.01)', hours: '8.12–6.01: сб, нд, свята, передсвяткові 10–14 і 16–20. У пт 18.12 не діє', avoid: ['sat', 'sun', 'mon'] },
+    { osm: 'relation/19164567', name: 'ZTL Morelli–Filangieri–Mille', short: 'Різдво: сб–нд 10–14, 16–20', hours: 'На Різдво: сб, нд, свята, передсвяткові 10–14 і 16–20. У п’ятницю не діє', avoid: ['sat', 'sun', 'mon'] },
     { osm: 'relation/19164564', name: 'ZTL Chiaia (Belledonne–Martiri–Poerio)', short: 'сб 10–13:30, 16–22', hours: 'сб 10–13:30 і 16–22', avoid: 'always' }
   ],
 
