@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Неаполь 18–21.12</title>
+<meta name="description" content="Маршрути поїздки до Неаполя та узбережжя Амальфі 18–21 грудня: карта, кроки, ZTL.">
+<meta name="theme-color" content="#0d3b66" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1622" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Неаполь">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#ffffff;--ink:#14212e;--muted:#5b6b7a;--line:#e3e8ee;--chip:#eef3f8;
+  --brand:#0d3b66;--accent:#f26b1d;
+  --car:#1d5fd1;--walk:#11875d;--fun:#a23aa0;--taxi:#d99a00;--ztl:#e0262b;--night:#4b2f9e;--faded:#9aa6b2;
+  --sheet-shadow:0 -6px 24px rgba(10,30,50,.18);
+  --top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1b27;--ink:#e8eef5;--muted:#93a4b5;--line:#22344a;--chip:#1a2b3d;--brand:#7fb6ff;--car:#5b9bff;--walk:#3fcf95;--fun:#e07ce0;--taxi:#ffc53d;--night:#b39dff;--faded:#5a6b7d;--sheet-shadow:0 -6px 24px rgba(0,0,0,.5)}
+  .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.8)}
+  .leaflet-container{background:#0b1622}
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;overflow:clip;overscroll-behavior:none}
+body{position:fixed;inset:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,a.btn{font:inherit}
+#map{position:absolute;inset:0;z-index:0}
+
+/* таби */
+#tabs{position:absolute;z-index:500;top:0;left:0;right:0;padding:calc(var(--top) + 8px) 8px 8px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;background:linear-gradient(var(--bg) 55%,transparent);scroll-snap-type:x proximity}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap;scroll-snap-align:start;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#tabs button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:var(--bg)}
+
+/* кнопки на карті */
+.fab{position:absolute;z-index:600;right:12px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+.fab svg{width:24px;height:24px}
+.fab.on{color:#fff;background:var(--car);border-color:var(--car)}
+#locate{bottom:calc(var(--sheet-visible,140px) + 12px);transition:bottom .25s}
+#fit{bottom:calc(var(--sheet-visible,140px) + 70px);transition:bottom .25s}
+body.full .fab{opacity:0;pointer-events:none}
+
+/* bottom sheet */
+#sheet{overflow:hidden;overflow:clip;position:absolute;z-index:700;left:0;right:0;bottom:0;height:calc(100dvh - var(--top) - 64px);background:var(--bg);border-radius:18px 18px 0 0;box-shadow:var(--sheet-shadow);display:flex;flex-direction:column;transform:translateY(calc(100% - var(--sheet-visible,140px)));transition:transform .25s ease;will-change:transform;max-width:720px;margin:0 auto}
+#sheet.dragging{transition:none}
+#grab{touch-action:none;cursor:grab;padding:8px 16px 10px;flex:none;user-select:none;-webkit-user-select:none}
+#grab::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+#grab h1{margin:0;font-size:19px;line-height:1.2}
+#grab p{margin:4px 0 0;color:var(--muted);font-size:14px}
+#list{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 12px calc(var(--bot) + 16px);margin:0;list-style:none}
+#list li{-webkit-user-select:none;user-select:none;display:grid;grid-template-columns:40px 1fr;gap:4px 12px;padding:12px 4px;border-top:1px solid var(--line);cursor:pointer}
+#list li.opt{opacity:.8}
+#list li.active{background:var(--chip);border-radius:12px}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;background:var(--brand)}
+.num.car{background:var(--car)}.num.walk{background:var(--walk)}.num.fun{background:var(--fun)}.num.taxi{background:var(--taxi);color:#222}
+.st-head{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.st-time{font-weight:700;font-variant-numeric:tabular-nums}
+.st-name{font-weight:600}
+.st-meta{grid-column:2;color:var(--muted);font-size:14px}
+.st-note{grid-column:2;font-size:14px}
+.st-btns{grid-column:2;display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--bg)}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:8px;background:var(--chip);color:var(--muted);font-weight:600}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;padding:10px 4px;border-top:1px solid var(--line)}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+.warn{margin:8px 4px;padding:10px 12px;border-radius:12px;background:#fff3cd;color:#5c4400;font-size:14px}
+@media (prefers-color-scheme:dark){.warn{background:#3b3010;color:#ffe08a}}
+
+/* навігація по кроках */
+#nav{display:flex;gap:8px;align-items:center;padding:0 12px 10px;flex:none}
+#nav button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+#prev,#next{width:52px;flex:none;font-size:18px;font-weight:700}
+#nav button:disabled{opacity:.35}
+#mid{flex:1;padding:0 10px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mid .x{float:right;color:var(--muted)}
+/* світло / темрява */
+#list li.sunrow{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;cursor:default;background:linear-gradient(90deg,rgba(242,107,29,.16),rgba(75,47,158,.16));border-radius:12px;border-top:0;margin:6px 0;font-size:14px}
+#list li.sunrow span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--night);color:#fff}
+.tag.night{background:var(--night);color:#fff;display:inline-flex;gap:4px;align-items:center}
+.tag.dusk{background:#f4a259;color:#3a2000}
+/* стрілки й номери на лініях */
+.arr{width:9px;height:9px;margin:2px;border-top:3px solid currentColor;border-right:3px solid currentColor;filter:drop-shadow(0 0 1px #fff)}
+.lnum{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 11px/1 -apple-system,sans-serif;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.lnum.on{transform:scale(1.25)}
+.pin.dim{opacity:.4}
+.pin.from{background:var(--muted);color:#fff}
+
+/* маркери й попапи */
+.pin{display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:var(--brand);color:#fff;font:700 13px/1 -apple-system,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);white-space:nowrap}
+@media (prefers-color-scheme:dark){.pin{color:#0f1b27}}
+.pin.sel{background:var(--accent);color:#fff;transform:scale(1.15)}
+.me{width:18px;height:18px;border-radius:50%;background:#1d7bff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(29,123,255,.25)}
+.ztl-label{background:rgba(224,38,43,.88);color:#fff;border:0;box-shadow:none;font-weight:700;font-size:11px;padding:2px 6px}
+.ztl-label::before{display:none}
+.zlo .ztl-label{display:none}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
+.leaflet-popup-content{margin:12px 14px;font-size:15px;line-height:1.4}
+.leaflet-popup-content h3{margin:0 0 4px;font-size:16px}
+.leaflet-popup-content p{margin:4px 0}
+.leaflet-popup-content .btn{margin-top:6px}
+.leaflet-container a.btn{color:var(--ink)}.leaflet-container a.btn.primary{color:var(--bg)}
+.leaflet-control-attribution{font-size:10px}
+.leaflet-top{top:calc(var(--top) + 64px)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#sheet,.fab{transition:none}}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Карта"></div>
+<nav id="tabs" role="tablist" aria-label="Дні"></nav>
+<button class="fab" id="fit" aria-label="Показати весь маршрут" title="Весь маршрут"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button class="fab" id="locate" aria-label="Де я" title="Де я"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+<section id="sheet" aria-label="Кроки маршруту">
+  <div id="grab" role="button" tabindex="0" aria-label="Потягніть або торкніться, щоб розгорнути список"><h1 id="dayTitle">Неаполь 18–21.12</h1><p id="daySum"></p></div>
+  <div id="nav"><button id="prev" aria-label="Попередній крок">◀</button><button id="mid"></button><button id="next" aria-label="Наступний крок">▶</button></div>
+  <ol id="list"></ol>
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+<script src="./data.js"></script>
+<script>
+{
+const T = TRIP, P = T.points;
+const MODE = { car: 'машиною', walk: 'пішки', fun: 'фунікулер', taxi: 'таксі' };
+const GM_MODE = { car: 'driving', taxi: 'driving', walk: 'walking', fun: 'transit' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const $ = id => document.getElementById(id);
+
+// ---------- карта ----------
+const map = L.map('map', { zoomControl: false, tap: true }).setView([40.84, 14.25], 13);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19, crossOrigin: true,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(map);
+L.control.zoom({ position: 'topleft' }).addTo(map);
+
+// ZTL — завжди на карті
+for (const z of T.ztl) {
+  const f = T.ztlGeo.features.find(f => f.properties.osm === z.osm);
+  if (!f) continue;
+  const lyr = L.geoJSON(f, { style: { color: css('--ztl'), weight: 2, fillColor: css('--ztl'), fillOpacity: .25 }, interactive: true }).addTo(map);
+  lyr.bindPopup(`<h3>${esc(z.name)}</h3><p>${esc(z.hours)}</p><p class="tag">Межі: OpenStreetMap</p>`);
+  lyr.bindTooltip(`${z.name} · ${z.short}`, { permanent: true, direction: 'center', className: 'ztl-label' });
+}
+
+const zcls = () => map.getContainer().classList.toggle('zlo', map.getZoom() < 15);
+map.on('zoomend', zcls); zcls();
+
+let routes = null;
+const dayLayer = L.layerGroup().addTo(map);
+let markers = {}, current = null, activeIdx = -1;
+
+// ---------- час доби ----------
+const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const SUN_SET = mins(T.sun.set), DARK = mins(T.sun.dark), RISE = mins(T.sun.rise);
+const light = t => { const m = mins(t); return m >= DARK || m < RISE ? 'night' : m >= SUN_SET ? 'dusk' : 'day'; };
+const MOON = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+
+// ---------- Google Maps ----------
+const llStr = ([lat, lng]) => `${lat},${lng}`;
+function gmaps(fromId, step) {
+  const to = P[step.p];
+  if (!fromId || !step.m) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(llStr(to))}`;
+  const q = new URLSearchParams({ api: '1', origin: llStr(P[fromId]), destination: llStr(to), travelmode: GM_MODE[step.m] });
+  if (step.m === 'car' && step.via?.length) q.set('waypoints', step.via.map(v => llStr(T.via[v])).join('|'));
+  return 'https://www.google.com/maps/dir/?' + q.toString();
+}
+
+// ---------- геометрія відрізків ----------
+function legOf(day, i) { return routes?.features.find(f => f.properties.day === day.id && f.properties.i === i); }
+function legLatLngs(day, i) {
+  const f = legOf(day, i);
+  if (f) return f.geometry.coordinates.map(([x, y]) => [y, x]);
+  const s = day.steps[i];
+  return [P[day.steps[i - 1].p], ...(s.via || []).map(v => T.via[v]), P[s.p]];
+}
+// точка й напрямок (у градусах екрана) на частці frac довжини лінії
+function along(lls, frac) {
+  const pts = lls.map(ll => map.project(ll, 16));
+  const seg = []; let total = 0;
+  for (let k = 1; k < pts.length; k++) { const d = pts[k].distanceTo(pts[k - 1]); seg.push(d); total += d; }
+  let want = total * frac;
+  for (let k = 1; k < pts.length; k++) {
+    if (want <= seg[k - 1] || k === pts.length - 1) {
+      const a = pts[k - 1], b = pts[k], t = seg[k - 1] ? Math.min(1, want / seg[k - 1]) : 0;
+      const p = a.add(b.subtract(a).multiplyBy(t));
+      return { ll: map.unproject(p, 16), deg: Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI };
+    }
+    want -= seg[k - 1];
+  }
+  return { ll: L.latLng(lls[0]), deg: 0 };
+}
+const legColor = s => light(s.t) === 'night' ? css('--night') : css('--' + s.m);
+
+// ---------- малюємо день: огляд або один крок ----------
+function drawMap() {
+  const day = current, focus = activeIdx > 0 && day.steps[activeIdx]?.m ? activeIdx : -1;
+  dayLayer.clearLayers(); markers = {};
+  const faded = css('--faded');
+
+  day.steps.forEach((s, i) => {
+    if (!i || !s.m) return;
+    const lls = legLatLngs(day, i), on = focus === i, off = focus > 0 && !on;
+    const longCar = (s.m === 'car') && (legOf(day, i)?.properties.km || 0) > 15;
+    const color = off ? faded : legColor(s);
+    const line = L.polyline(lls, {
+      color, lineCap: 'round', bubblingMouseEvents: false,
+      weight: on ? 7 : off ? 3 : longCar ? 3 : 4,
+      opacity: on ? 1 : off ? .5 : longCar ? .45 : s.opt ? .55 : .9,
+      dashArray: s.m === 'walk' ? (on ? '10 10' : '7 8') : s.m === 'fun' ? '1 9' : null
+    }).on('click', () => focusStep(i)).addTo(dayLayer);
+    if (!legOf(day, i)) line.setStyle({ color: off ? faded : '#888', dashArray: '2 6' });
+    if (off) return;
+    // стрілки напрямку
+    const fr = on ? [1 / 6, 2 / 6, 4 / 6, 5 / 6] : longCar ? [] : [.25, .75];
+    for (const f of fr) {
+      const a = along(lls, f);
+      L.marker(a.ll, { interactive: false, keyboard: false, icon: L.divIcon({ className: '', iconSize: [14, 14], iconAnchor: [7, 7],
+        html: `<div class="arr" style="color:${color};transform:rotate(${a.deg + 45}deg)"></div>` }) }).addTo(dayLayer);
+    }
+    // номер кроку посередині відрізка
+    const mid = along(lls, .5);
+    L.marker(mid.ll, { keyboard: false, zIndexOffset: on ? 500 : 0, icon: L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11],
+      html: `<div class="lnum${on ? ' on' : ''}" style="background:${color}">${i + 1}</div>` }) }).on('click', () => focusStep(i)).addTo(dayLayer);
+  });
+
+  // маркери точок: одна точка — один маркер з усіма номерами
+  const byPt = {};
+  day.steps.forEach((s, i) => (byPt[s.p] ||= []).push(i));
+  const from = focus > 0 ? day.steps[focus - 1].p : null, to = activeIdx >= 0 ? day.steps[activeIdx].p : null;
+  for (const [pid, idx] of Object.entries(byPt)) {
+    const cls = pid === to ? 'sel' : pid === from ? 'from' : activeIdx >= 0 ? 'dim' : '';
+    const icon = L.divIcon({ className: '', html: `<div class="pin ${cls}">${idx.map(i => i + 1).join('·')}</div>`, iconSize: null, iconAnchor: [15, 15] });
+    const m = L.marker(P[pid], { icon, riseOnHover: true, zIndexOffset: cls === 'sel' ? 1000 : cls === 'from' ? 900 : 0 }).addTo(dayLayer);
+    m.on('click', () => focusStep(idx.find(i => i > activeIdx) ?? idx[0]));
+    for (const i of idx) markers[i] = m;
+  }
+}
+
+// ---------- день ----------
+function render(dayId) {
+  const day = T.days.find(d => d.id === dayId) || T.days[0];
+  current = day; activeIdx = -1;
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.id === day.id));
+  const tb = document.querySelector(`#tabs button[data-id="${day.id}"]`), tabs = $('tabs');
+  if (tb) tabs.scrollTo({ left: tb.offsetLeft - (tabs.clientWidth - tb.offsetWidth) / 2 });
+  map.closePopup();
+
+  let carKm = 0, carMin = 0, missing = false;
+  day.steps.forEach((s, i) => {
+    if (!i || !s.m) return;
+    const f = legOf(day, i);
+    if (!f) missing = true;
+    else if (s.m === 'car' || s.m === 'taxi') { carKm += f.properties.km; carMin += f.properties.min; }
+  });
+  drawMap();
+
+  // список
+  $('dayTitle').textContent = `${day.date} · ${day.tab}`;
+  $('daySum').textContent = `${day.steps.length} кроків · ${day.steps[0].t}–${day.steps.at(-1).t}` + (carKm ? ` · за кермом ≈ ${Math.round(carKm)} км, ${carMin} хв` : '');
+  let sunShown = false;
+  const items = day.steps.map((s, i) => {
+    const f = legOf(day, i), prev = i ? day.steps[i - 1].p : null, lt = light(s.t);
+    const meta = s.m ? `${MODE[s.m]}${f ? ` · ≈ ${f.properties.min} хв, ${f.properties.km} км` : ''}` : 'старт';
+    const alt = s.alt ? `<a class="btn" href="${esc(gmaps(prev, { ...s, p: s.alt }))}" target="_blank" rel="noopener" title="${esc(P[s.alt][2])}">Запасний паркінг</a>` : '';
+    let sun = '';
+    if (!sunShown && mins(s.t) >= SUN_SET && mins(s.t) < 23 * 60) {
+      sunShown = true;
+      sun = `<li class="sunrow" aria-label="Захід сонця"><span>${MOON}</span><div><b>${esc(T.sun.set)} захід сонця · з ${esc(T.sun.dark)} темно</b><br>Далі тримайтеся людних освітлених вулиць, телефон і сумку — з боку від дороги.</div></li>`;
+    }
+    const tag = lt === 'night' ? `<span class="tag night">${MOON} темно</span>` : lt === 'dusk' ? '<span class="tag dusk">сутінки</span>' : '';
+    return sun + `<li data-i="${i}" class="${s.opt ? 'opt' : ''} ${lt}">
+      <span class="num ${s.m || ''}">${i + 1}</span>
+      <div class="st-head"><span class="st-time">${esc(s.t)}</span><span class="st-name">${esc(P[s.p][2])}</span>${s.opt ? '<span class="tag">опц.</span>' : ''}${tag}</div>
+      <div class="st-meta">${esc(meta)}</div>
+      ${s.note ? `<div class="st-note">${esc(s.note)}</div>` : ''}
+      <div class="st-btns"><a class="btn primary" href="${esc(gmaps(prev, s))}" target="_blank" rel="noopener">Відкрити в Google Maps</a>${alt}</div>
+    </li>`;
+  });
+  $('list').innerHTML = (missing ? '<div class="warn">Маршрути ще не прораховано (сірі лінії — прямі). Запустіть build-routes.mjs.</div>' : '') + items.join('') +
+    `<div class="legend"><span><i style="border-color:${css('--car')}"></i>машина</span><span><i style="border-top-style:dashed;border-color:${css('--walk')}"></i>пішки</span><span><i style="border-top-style:dotted;border-color:${css('--fun')}"></i>фунікулер</span><span><i style="border-color:${css('--taxi')}"></i>таксі</span><span><i style="border-color:${css('--night')}"></i>після ${esc(T.sun.dark)} (темно)</span><span><i style="border-color:${css('--ztl')};border-top-width:8px;opacity:.5"></i>ZTL</span></div>
+     <p class="st-meta" style="padding:0 4px">Паркінг лише критий. Карта © OpenStreetMap, маршрути © openrouteservice.org.</p>`;
+  $('list').scrollTop = 0;
+  updateNav();
+  fitDay();
+}
+
+// Підганяємо карту під «прогулянкову» частину дня: без далеких точок старту/ночівлі
+function fitDay() {
+  let ids = current.steps.map(s => s.p).filter(p => p !== 'nola' && p !== 'nap');
+  if (ids.length < 2) ids = current.steps.map(s => s.p);
+  const bounds = L.latLngBounds(ids.map(p => P[p]));
+  map.fitBounds(bounds, { paddingTopLeft: [40, 90], paddingBottomRight: [40, sheetVisible() + 30], maxZoom: 16 });
+}
+
+function popupHtml(i) {
+  const s = current.steps[i], f = legOf(current, i), prev = i ? current.steps[i - 1].p : null;
+  return `<h3>${i + 1}. ${esc(s.t)} · ${esc(P[s.p][2])}</h3>
+    ${s.m ? `<p>${esc(MODE[s.m])}${f ? ` · ≈ ${f.properties.min} хв` : ''}${light(s.t) === 'night' ? ' · темно' : ''}</p>` : ''}
+    ${s.note ? `<p>${esc(s.note)}</p>` : ''}
+    <a class="btn primary" href="${esc(gmaps(prev, s))}" target="_blank" rel="noopener">Відкрити в Google Maps</a>`;
+}
+
+function updateNav() {
+  const n = current.steps.length, i = activeIdx;
+  $('prev').disabled = i <= 0;
+  $('next').disabled = i >= n - 1;
+  $('mid').innerHTML = i < 0 ? '<b>Огляд дня</b> · ▶ — по кроках' :
+    `<b>${i + 1}/${n} · ${esc(current.steps[i].t)}</b> ${esc(P[current.steps[i].p][2].replace(/^(Обід|Вечеря|Ravello|Запасний): /, '').split(/ [—(,]/)[0])} <span class="x" aria-hidden="true">✕</span>`;
+  $('mid').setAttribute('aria-label', i < 0 ? 'Огляд дня' : 'Повернутися до огляду дня');
+}
+
+function overview() {
+  activeIdx = -1; map.closePopup();
+  document.querySelectorAll('#list li.active').forEach(li => li.classList.remove('active'));
+  drawMap(); updateNav(); fitDay();
+}
+
+function focusStep(i, fromList) {
+  activeIdx = i;
+  document.querySelectorAll('#list li[data-i]').forEach(li => li.classList.toggle('active', +li.dataset.i === i));
+  if (snap === 2) setSnap(1);
+  drawMap(); updateNav();
+  const s = current.steps[i], ll = P[s.p];
+  const pts = i > 0 && s.m ? legLatLngs(current, i) : [ll];
+  const b = L.latLngBounds(pts);
+  map.fitBounds(b.pad(.05), { paddingTopLeft: [30, 110], paddingBottomRight: [30, sheetVisible() + 30], maxZoom: pts.length > 1 ? 17 : 16, animate: true });
+  map.once('moveend', () => {
+    if (activeIdx !== i) return;
+    L.popup({ offset: [0, -14], autoPan: false, maxWidth: 280 }).setLatLng(ll).setContent(popupHtml(i)).openOn(map);
+  });
+  const li = document.querySelector(`#list li[data-i="${i}"]`), list = $('list');
+  if (!fromList && li) list.scrollTo({ top: li.offsetTop - 8, behavior: 'smooth' });
+}
+
+$('prev').addEventListener('click', () => activeIdx > 0 ? focusStep(activeIdx - 1) : overview());
+$('next').addEventListener('click', () => focusStep(Math.min(current.steps.length - 1, activeIdx + 1)));
+$('mid').addEventListener('click', () => activeIdx >= 0 ? overview() : focusStep(0));
+map.on('click', () => { if (activeIdx >= 0) overview(); });
+
+$('list').addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const li = e.target.closest('li[data-i]');
+  if (li) focusStep(+li.dataset.i, true);
+});
+
+// ---------- таби й hash ----------
+$('tabs').innerHTML = T.days.map(d => `<button role="tab" data-id="${d.id}">${esc(d.tab)}</button>`).join('');
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (location.hash.slice(1) === b.dataset.id) render(b.dataset.id); else location.hash = b.dataset.id;
+});
+function defaultDay() {
+  const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+  return { 1219: 'sat', 1220: 'sun', 1221: 'mon' }[md] || 'pt-a';
+}
+window.addEventListener('hashchange', () => render(location.hash.slice(1)));
+
+// ---------- bottom sheet ----------
+const sheet = $('sheet'), grab = $('grab');
+let snap = 0;                                   // 0 — згорнуто, 1 — половина, 2 — повністю
+const snapPx = () => [grab.offsetHeight + $('nav').offsetHeight + 4, Math.round(innerHeight * .5), sheet.offsetHeight];
+const sheetVisible = () => snapPx()[snap];
+function setSnap(n) {
+  snap = Math.max(0, Math.min(2, n));
+  document.documentElement.style.setProperty('--sheet-visible', snapPx()[snap] + 'px');
+  sheet.style.transform = '';
+  grab.setAttribute('aria-expanded', snap > 0);
+  document.body.classList.toggle('full', snap === 2);
+}
+let drag = null;
+grab.addEventListener('pointerdown', e => {
+  drag = { y: e.clientY, start: sheetVisible(), moved: false, t: Date.now() };
+  grab.setPointerCapture(e.pointerId); sheet.classList.add('dragging');
+});
+grab.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dy = e.clientY - drag.y;
+  if (Math.abs(dy) > 4) drag.moved = true;
+  const vis = Math.max(snapPx()[0], Math.min(sheet.offsetHeight, drag.start - dy));
+  sheet.style.transform = `translateY(${sheet.offsetHeight - vis}px)`;
+});
+function endDrag(e) {
+  if (!drag) return;
+  sheet.classList.remove('dragging');
+  const dy = e.clientY - drag.y, v = dy / Math.max(1, Date.now() - drag.t);
+  if (!drag.moved) setSnap(snap === 0 ? 1 : snap === 1 ? 2 : 0);
+  else if (v < -.5) setSnap(snap + 1);
+  else if (v > .5) setSnap(snap - 1);
+  else {
+    const vis = drag.start - dy, s = snapPx();
+    setSnap(s.reduce((best, h, i) => Math.abs(h - vis) < Math.abs(s[best] - vis) ? i : best, 0));
+  }
+  drag = null;
+}
+grab.addEventListener('pointerup', endDrag);
+grab.addEventListener('pointercancel', endDrag);
+grab.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSnap(snap === 2 ? 0 : snap + 1); } });
+addEventListener('resize', () => setSnap(snap));
+
+// ---------- кнопки ----------
+$('fit').addEventListener('click', () => { map.closePopup(); fitDay(); });
+let watch = null, me = null, firstFix = false;
+$('locate').addEventListener('click', () => {
+  const btn = $('locate');
+  if (!navigator.geolocation) { alert('Геолокація недоступна'); return; }
+  if (watch !== null) {
+    if (me) { map.flyTo(me.getLatLng(), Math.max(map.getZoom(), 16)); return; }
+  }
+  btn.classList.add('on'); firstFix = false;
+  watch ??= navigator.geolocation.watchPosition(p => {
+    const ll = [p.coords.latitude, p.coords.longitude];
+    if (!me) me = L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), zIndexOffset: 1000 }).addTo(map);
+    else me.setLatLng(ll);
+    if (!firstFix) { firstFix = true; map.flyTo(ll, Math.max(map.getZoom(), 16)); }
+  }, err => {
+    btn.classList.remove('on'); navigator.geolocation.clearWatch(watch); watch = null;
+    alert(err.code === 1 ? 'Дозвольте доступ до геолокації в налаштуваннях Safari / браузера.' : 'Не вдалося визначити місце.');
+  }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 });
+});
+
+// сторінка ніколи не прокручується (лише список і карта)
+for (const el of [document.documentElement, document.body, $('sheet')]) el.addEventListener('scroll', () => { el.scrollTop = 0; el.scrollLeft = 0; });
+
+// ---------- старт ----------
+setSnap(0);
+fetch('./routes.geojson').then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
+  routes = j;
+  if (!T.days.some(d => d.id === location.hash.slice(1))) history.replaceState(null, '', '#' + defaultDay());
+  setSnap(1);
+  render(location.hash.slice(1));
+});
+
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

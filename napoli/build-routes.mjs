@@ -1,5 +1,5 @@
 // Один раз прораховує всі відрізки маршрутів через OpenRouteService і пише routes.geojson.
-//   ORS_KEY=ваш_ключ node build-routes.mjs        (або покладіть ключ у файл .ors_key)
+//   ORS_KEY=ваш_ключ node build-routes.mjs        (або покладіть ключ у файл .ors_key; запускати можна з будь-якої папки)
 // Пішки — foot-walking; машина — driving-car з avoid_polygons = ZTL цього дня;
 // таксі — driving-car без обмежень (таксі можна в ZTL); фунікулер — колія з OSM.
 // Збірка падає, якщо машина заходить у ZTL або на пішохідну вулицю.
@@ -9,8 +9,10 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const TRIP = require('./data.js');
 const FUN = JSON.parse(readFileSync(new URL('./tools/src/funicular-centrale.json', import.meta.url), 'utf8')).coordinates;
-const KEY = (process.env.ORS_KEY || (existsSync('.ors_key') ? readFileSync('.ors_key', 'utf8') : '')).trim();
-if (!KEY) { console.error('Немає ключа: задайте ORS_KEY=... або покладіть ключ у файл .ors_key'); process.exit(1); }
+const here = f => new URL(f, import.meta.url);               // шляхи відносно папки скрипта
+const keyFile = ['./.ors_key', '../.ors_key'].map(here).find(u => existsSync(u));
+const KEY = (process.env.ORS_KEY || (keyFile ? readFileSync(keyFile, 'utf8') : '')).trim();
+if (!KEY) { console.error('Немає ключа: задайте ORS_KEY=... або покладіть ключ у файл .ors_key (у napoli/ або в корені репозиторію)'); process.exit(1); }
 
 const ll = ([lat, lng]) => [lng, lat];
 const pt = id => TRIP.points[id];
@@ -128,10 +130,10 @@ for (const day of TRIP.days) {
 
 const out = JSON.stringify({ type: 'FeatureCollection', generated: new Date().toISOString(), features });
 if (problems.length) {
-  writeFileSync('routes.failed.geojson', out);
+  writeFileSync(here('./routes.failed.geojson'), out);
   console.error('\nМАРШРУТИ ЗАХОДЯТЬ У ЗАБОРОНЕНІ ЗОНИ (routes.geojson не змінено, див. routes.failed.geojson):\n' + problems.join('\n'));
   console.error('Додайте проміжні точки (via) у data.js і запустіть знову.');
   process.exit(2);
 }
-writeFileSync('routes.geojson', out);
+writeFileSync(here('./routes.geojson'), out);
 console.log(`\nГотово: routes.geojson, ${features.length} відрізків, ZTL-перевірку пройдено.`);
