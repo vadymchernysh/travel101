@@ -10,7 +10,8 @@ var TRIP = {
   sun: { rise: '7:22', set: '16:37', dark: '17:08' },
 
   points: {
-    nap:       [40.8860, 14.2908, 'Аеропорт, Sixt (24/7)'],
+    nap:       [40.877688, 14.281276, 'Аеропорт, стійка Sixt у залі прильоту'],
+    sixtp3:    [40.876903, 14.282997, 'Аеропорт, повернення Sixt: підземний паркінг P3'],
     morelli:   [40.832796, 14.243351, 'Parking Quick Morelli — критий, ключі у вас'],
     kerbaker:  [40.843108, 14.232993, 'Garage Kerbaker — критий, ключі персоналу'],
     gepark:    [40.846755, 14.233617, 'Запасний критий гараж Gepark, 24/7'],
@@ -64,8 +65,8 @@ var TRIP = {
 
   days: [
     { id: 'pt-a', tab: 'Пт А · Morelli', date: 'Пт 18.12', steps: [
-      { p: 'nap', t: '12:00', note: 'Забрати авто в Sixt.' },
-      { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр. ZTL Morelli у п’ятницю не діє.' },
+      { p: 'nap', t: '12:00', note: 'Стійка Sixt — у залі прильоту. Авто видають на паркінгу Sixt / P3, ідіть за знаками «SIXT parking».' },
+      { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр. ZTL Morelli у п’ятницю не діє. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
       { p: 'porzio', t: '13:10', m: 'walk', note: 'Обід, кухня до 16:00.' },
       { p: 'ovo', t: '14:00', m: 'walk' },
       { p: 'gigante', t: '14:30', m: 'walk' },
@@ -84,8 +85,8 @@ var TRIP = {
     ]},
 
     { id: 'pt-b', tab: 'Пт Б · Vomero', date: 'Пт 18.12', steps: [
-      { p: 'nap', t: '12:00', note: 'Забрати авто в Sixt.' },
-      { p: 'kerbaker', t: '12:40', m: 'car', via: ['capodim', 'vomero9'], alt: 'gepark', note: 'Tangenziale → виїзд 9 Vomero, НЕ через центр.' },
+      { p: 'nap', t: '12:00', note: 'Стійка Sixt — у залі прильоту. Авто видають на паркінгу Sixt / P3, ідіть за знаками «SIXT parking».' },
+      { p: 'kerbaker', t: '12:40', m: 'car', via: ['capodim', 'vomero9'], alt: 'gepark', note: 'Tangenziale → виїзд 9 Vomero, НЕ через центр. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
       { p: 'fuga', t: '12:45', m: 'walk', note: 'Пішки ~2 хв.' },
       { p: 'augusteo', t: '12:55', m: 'fun' },
       { p: 'galleria', t: '13:20', m: 'walk' },
@@ -105,7 +106,7 @@ var TRIP = {
 
     { id: 'pt-c', tab: 'Пт + центр', date: 'Пт 18.12', steps: [
       { p: 'nap', t: '12:00', note: 'Варіант А + історичний центр між Galleria і Sant’Elmo.' },
-      { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр.' },
+      { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
       { p: 'porzio', t: '13:10', m: 'walk', note: 'Обід, кухня до 16:00.' },
       { p: 'ovo', t: '14:00', m: 'walk' },
       { p: 'gigante', t: '14:30', m: 'walk' },
@@ -153,7 +154,7 @@ var TRIP = {
 
     { id: 'mon', tab: 'Пн', date: 'Пн 21.12', steps: [
       { p: 'nola', t: '4:45' },
-      { p: 'nap', t: '5:30', m: 'car', note: 'Повернути авто в Sixt з повним баком.' }
+      { p: 'sixtp3', t: '5:30', m: 'car', note: 'Повернути авто з повним баком. Їдьте за знаками «SIXT parking»; у неробочий час — паркінг P3: від автобусної зупинки Terminal 2 прямо до кільця, в’їзд у P3 ліворуч. Ключі — за інструкцією Sixt для повернення 24/7.' }
     ]}
   ],
 
