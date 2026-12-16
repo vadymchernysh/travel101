@@ -273,7 +273,7 @@ function render(dayId) {
   const items = day.steps.map((s, i) => {
     const f = legOf(day, i), prev = i ? day.steps[i - 1].p : null, lt = light(s.t);
     const meta = s.m ? `${MODE[s.m]}${f ? ` · ≈ ${f.properties.min} хв, ${f.properties.km} км` : ''}` : 'старт';
-    const alt = s.alt ? `<a class="btn" href="${esc(gmaps(prev, { ...s, p: s.alt }))}" target="_blank" rel="noopener" title="${esc(P[s.alt][2])}">Запасний паркінг</a>` : '';
+    const alt = [].concat(s.alt || []).map(a => `<a class="btn" href="${esc(gmaps(prev, { ...s, p: a }))}" target="_blank" rel="noopener" title="${esc(P[a][2])}">P · ${esc(P[a][3] || 'інший паркінг')}</a>`).join('');
     let sun = '';
     if (!sunShown && mins(s.t) >= SUN_SET && mins(s.t) < 23 * 60) {
       sunShown = true;
@@ -290,7 +290,7 @@ function render(dayId) {
   });
   $('list').innerHTML = (missing ? '<div class="warn">Маршрути ще не прораховано (сірі лінії — прямі). Запустіть build-routes.mjs.</div>' : '') + items.join('') +
     `<div class="legend"><span><i style="border-color:${css('--car')}"></i>машина</span><span><i style="border-top-style:dashed;border-color:${css('--walk')}"></i>пішки</span><span><i style="border-top-style:dotted;border-color:${css('--fun')}"></i>фунікулер</span><span><i style="border-color:${css('--taxi')}"></i>таксі</span><span><i style="border-color:${css('--night')}"></i>після ${esc(T.sun.dark)} (темно)</span><span><i style="border-color:${css('--ztl')};border-top-width:8px;opacity:.5"></i>ZTL</span></div>
-     <p class="st-meta" style="padding:0 4px">Паркінг лише критий. Карта © OpenStreetMap, маршрути © openrouteservice.org.</p>`;
+     <p class="st-meta" style="padding:0 4px">У Неаполі — лише критий паркінг; в Амальфі й Позітано можна відкритий (кнопки «P · …»), у машині нічого не лишайте. Карта © OpenStreetMap, маршрути © openrouteservice.org.</p>`;
   $('list').scrollTop = 0;
   updateNav();
   fitDay();

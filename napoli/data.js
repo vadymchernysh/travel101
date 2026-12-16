@@ -14,7 +14,7 @@ var TRIP = {
     sixtp3:    [40.876903, 14.282997, 'Аеропорт, повернення Sixt: підземний паркінг P3'],
     morelli:   [40.832796, 14.243351, 'Parking Quick Morelli — критий, ключі у вас'],
     kerbaker:  [40.843108, 14.232993, 'Garage Kerbaker — критий, ключі персоналу'],
-    gepark:    [40.846755, 14.233617, 'Запасний критий гараж Gepark, 24/7'],
+    gepark:    [40.846755, 14.233617, 'Запасний критий гараж Gepark, 24/7', 'Gepark (критий)'],
     porzio:    [40.830924, 14.244391, 'Обід: Errico Porzio Lungomare (до 16:00)'],
     furchetta: [40.835920, 14.247136, 'Обід: Na Bona Furchetta'],
     ovo:       [40.828316, 14.247604, "Castel dell'Ovo (можливо, на реставрації)"],
@@ -41,7 +41,9 @@ var TRIP = {
     ravpark:   [40.651189, 14.614534, 'Ravello — підземний паркінг (OSM)'],
     cimbrone:  [40.644141, 14.611072, 'Ravello, Villa Cimbrone (опц.)'],
     mandara:   [40.631065, 14.484455, 'Паркінг Mandara, Позітано, ~€10/год'],
-    liparlati: [40.628812, 14.488917, 'Запасний: підземний Parcheggio Liparlati, Позітано (OSM)'],
+    liparlati: [40.628812, 14.488917, 'Позітано: підземний Parcheggio Liparlati (OSM)', 'Liparlati (підземний)'],
+    russo:     [40.630020, 14.486200, 'Позітано: відкритий Parcheggio Russo біля Piazza dei Mulini (OSM)', 'Russo (відкритий)'],
+    amalport:  [40.633367, 14.601653, 'Амальфі: відкритий паркінг у порту (Berma Portuale), ~3–5 €/год (OSM)', 'Порт (відкритий)'],
     spiaggia:  [40.627803, 14.486963, 'Spiaggia Grande'],
     lauro:     [40.627621, 14.378133, 'Паркінг Achille Lauro, критий, €2–3/год'],
     tasso:     [40.626229, 14.375645, 'Piazza Tasso']
@@ -105,7 +107,7 @@ var TRIP = {
 
     { id: 'pt-b', tab: 'Пт Б · Vomero', steps: [
       { p: 'nap', t: '12:00', note: 'Стійка Sixt — у залі прильоту. Авто видають на паркінгу Sixt / P3, ідіть за знаками «SIXT parking».' },
-      { p: 'kerbaker', t: '12:40', m: 'car', via: ['capodim', 'vomero9'], alt: 'gepark', note: 'Tangenziale → виїзд 9 Vomero, НЕ через центр. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
+      { p: 'kerbaker', t: '12:40', m: 'car', via: ['capodim', 'vomero9'], alt: ['gepark'], note: 'Tangenziale → виїзд 9 Vomero, НЕ через центр. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
       { p: 'fuga', t: '12:45', m: 'walk', note: 'Пішки ~2 хв.' },
       { p: 'augusteo', t: '12:55', m: 'fun' },
       { p: 'galleria', t: '13:20', m: 'walk' },
@@ -150,7 +152,7 @@ var TRIP = {
       { p: 'vietripark', t: '9:25', m: 'car', note: 'A30 → Салерно → Vietri.' },
       { p: 'vietri', t: '9:30', m: 'walk', note: 'Коротка зупинка: кераміка, вид на узбережжя.' },
       { p: 'vietripark', t: '9:50', m: 'walk' },
-      { p: 'luna', t: '10:15', m: 'car', note: 'SS163 Amalfitana. Реально їхати ~40–50 хв — див. час ORS.' },
+      { p: 'luna', t: '10:15', m: 'car', alt: ['amalport'], note: 'SS163 Amalfitana. Реально їхати ~40–50 хв — див. час ORS. Тут можна й відкритий паркінг у порту (у машині нічого не лишайте).' },
       { p: 'duomoa', t: '10:30', m: 'walk' },
       { p: 'atrani', t: '11:30', m: 'walk' },
       { p: 'luna', t: '13:30', m: 'walk' },
@@ -162,7 +164,7 @@ var TRIP = {
 
     { id: 'sun', tab: 'Нд Позітано+Сорренто', steps: [
       { p: 'nola', t: '8:30' },
-      { p: 'mandara', t: '10:00', m: 'car', via: ['ss145', 'meta', 'ss163'], alt: 'liparlati', note: 'Найшвидше за ORS: місцевими дорогами повз Везувій → Castellammare → SS145 → Meta → SS163, ~1 год 25 хв. Через A30 → A3 не швидше.' },
+      { p: 'mandara', t: '10:00', m: 'car', via: ['ss145', 'meta', 'ss163'], alt: ['russo', 'liparlati'], note: 'Найшвидше за ORS: місцевими дорогами повз Везувій → Castellammare → SS145 → Meta → SS163, ~1 год 25 хв. Через A30 → A3 не швидше. Тут можна й відкритий паркінг (у машині нічого не лишайте). ZTL Позітано діє цілий рік: нижче Piazza dei Mulini машиною не їхати.' },
       { p: 'spiaggia', t: '10:15', m: 'walk' },
       { p: 'mandara', t: '14:15', m: 'walk' },
       { p: 'lauro', t: '14:45', m: 'car', via: ['ss163', 'meta', 'aranci'], note: 'Під’їзд через Via degli Aranci → Via Correale, не через Piazza Tasso. Різдвяна ZTL Сорренто в неділю: 10–13 і з 19:30.' },
