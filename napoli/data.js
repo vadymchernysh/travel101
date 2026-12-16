@@ -33,8 +33,6 @@ var TRIP = {
     gregorio:  [40.8500, 14.2577, 'Via San Gregorio Armeno (вертепи)'],
     gennaro:   [40.852412, 14.259699, 'Cappella del Tesoro di San Gennaro (8:30–13, 14:30–18:30)'],
     nola:      [40.9262, 14.5273, 'Нола, ночівля'],
-    vietripark:[40.673001, 14.726513, 'Vietri sul Mare — багатоповерховий паркінг (OSM)'],
-    vietri:    [40.6722, 14.7286, 'Vietri sul Mare'],
     luna:      [40.634026, 14.606996, 'Паркінг Luna Rossa, критий, ~€5/год'],
     duomoa:    [40.634450, 14.602993, 'Duomo di Amalfi'],
     atrani:    [40.636009, 14.608961, 'Atrani'],
@@ -149,10 +147,7 @@ var TRIP = {
 
     { id: 'sat', tab: 'Сб Амальфі', steps: [
       { p: 'nola', t: '8:30' },
-      { p: 'vietripark', t: '9:25', m: 'car', note: 'A30 → Салерно → Vietri.' },
-      { p: 'vietri', t: '9:30', m: 'walk', note: 'Коротка зупинка: кераміка, вид на узбережжя.' },
-      { p: 'vietripark', t: '9:50', m: 'walk' },
-      { p: 'luna', t: '10:15', m: 'car', alt: ['amalport'], note: 'SS163 Amalfitana. Реально їхати ~40–50 хв — див. час ORS. Тут можна й відкритий паркінг у порту (у машині нічого не лишайте).' },
+      { p: 'luna', t: '10:15', m: 'car', via: ['vietri'], alt: ['amalport'], note: 'Без зупинок: A30 → Салерно → Vietri → SS163 узбережжям. За ORS ~1 год 10 хв, але на серпантині SS163 закладайте до 1,5 год. Тут можна й відкритий паркінг у порту (у машині нічого не лишайте).' },
       { p: 'duomoa', t: '10:30', m: 'walk' },
       { p: 'atrani', t: '11:30', m: 'walk' },
       { p: 'luna', t: '13:30', m: 'walk' },
