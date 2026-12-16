@@ -83,6 +83,26 @@ var TRIP = {
       { p: 'nola', t: '21:10', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв. Виїзд тим самим шляхом: Galleria della Vittoria → Via Acton → Via Marina.' }
     ]},
 
+    { id: 'pt-sunset', tab: 'Пт А · захід', steps: [
+      { p: 'nap', t: '12:00', note: 'Варіант А з підйомом до Sant’Elmo на захід сонця (16:37). Стійка Sixt — у залі прильоту, авто — за знаками «SIXT parking».' },
+      { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр. ZTL Morelli у п’ятницю не діє. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
+      { p: 'porzio', t: '13:10', m: 'walk', note: 'Обід, кухня до 16:00.' },
+      { p: 'ovo', t: '14:00', m: 'walk' },
+      { p: 'gigante', t: '14:30', m: 'walk' },
+      { p: 'pleb', t: '14:45', m: 'walk' },
+      { p: 'sanf', t: '14:55', m: 'walk' },
+      { p: 'galleria', t: '15:10', m: 'walk', note: 'Коротко: о 15:35 треба бути на фунікулері.' },
+      { p: 'augusteo', t: '15:35', m: 'walk' },
+      { p: 'fuga', t: '15:40', m: 'fun' },
+      { p: 'elmo', t: '16:00', m: 'walk', note: 'Квиток і підйом на стіни ~10–15 хв — будете на стінах до заходу о 16:37. Останній вхід може бути раніше за 18:30 — перевірте на касі.' },
+      { p: 'belv', t: '17:00', m: 'walk', note: 'Безкоштовно, відкрито завжди. Місто засвічується ~17:00–17:30.' },
+      { p: 'fuga', t: '17:35', m: 'walk' },
+      { p: 'augusteo', t: '17:45', m: 'fun', note: 'До вечері ~1 год: Galleria Umberto, Via Toledo — людно й освітлено.' },
+      { p: 'soldino', t: '19:00', m: 'walk' },
+      { p: 'morelli', t: '20:30', m: 'walk', note: 'Темно: йдіть людною Via Chiaia → Piazza dei Martiri, не провулками. Або таксі, ~5 хв.' },
+      { p: 'nola', t: '21:10', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв. Виїзд тим самим шляхом: Galleria della Vittoria → Via Acton → Via Marina.' }
+    ]},
+
     { id: 'pt-b', tab: 'Пт Б · Vomero', steps: [
       { p: 'nap', t: '12:00', note: 'Стійка Sixt — у залі прильоту. Авто видають на паркінгу Sixt / P3, ідіть за знаками «SIXT parking».' },
       { p: 'kerbaker', t: '12:40', m: 'car', via: ['capodim', 'vomero9'], alt: 'gepark', note: 'Tangenziale → виїзд 9 Vomero, НЕ через центр. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
