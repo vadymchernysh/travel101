@@ -131,6 +131,8 @@ body.full .fab{opacity:0;pointer-events:none}
 <script>
 {
 const T = TRIP, P = T.points;
+// Leaflet приймає лише [lat, lng] (або 3 елементи) — тому для карти беремо тільки координати
+const LL = Object.fromEntries(Object.entries(P).map(([k, v]) => [k, [v[0], v[1]]]));
 const MODE = { car: 'машиною', walk: 'пішки', fun: 'фунікулер', taxi: 'таксі' };
 const GM_MODE = { car: 'driving', taxi: 'driving', walk: 'walking', fun: 'transit' };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -169,10 +171,11 @@ const MOON = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor
 
 // ---------- Google Maps ----------
 const llStr = ([lat, lng]) => `${lat},${lng}`;
+// Ресторани/магазини шукаємо в Google за назвою (5-й елемент точки), решту — за координатами
+const place = p => P[p][4] || llStr(P[p]);
 function gmaps(fromId, step) {
-  const to = P[step.p];
-  if (!fromId || !step.m) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(llStr(to))}`;
-  const q = new URLSearchParams({ api: '1', origin: llStr(P[fromId]), destination: llStr(to), travelmode: GM_MODE[step.m] });
+  if (!fromId || !step.m) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place(step.p))}`;
+  const q = new URLSearchParams({ api: '1', origin: place(fromId), destination: place(step.p), travelmode: GM_MODE[step.m] });
   if (step.m === 'car' && step.via?.length) q.set('waypoints', step.via.map(v => llStr(T.via[v])).join('|'));
   return 'https://www.google.com/maps/dir/?' + q.toString();
 }
@@ -183,7 +186,7 @@ function legLatLngs(day, i) {
   const f = legOf(day, i);
   if (f) return f.geometry.coordinates.map(([x, y]) => [y, x]);
   const s = day.steps[i];
-  return [P[day.steps[i - 1].p], ...(s.via || []).map(v => T.via[v]), P[s.p]];
+  return [LL[day.steps[i - 1].p], ...(s.via || []).map(v => T.via[v]), LL[s.p]];
 }
 // точка й напрямок (у градусах екрана) на частці frac довжини лінії
 function along(lls, frac) {
@@ -242,7 +245,7 @@ function drawMap() {
   for (const [pid, idx] of Object.entries(byPt)) {
     const cls = pid === to ? 'sel' : pid === from ? 'from' : activeIdx >= 0 ? 'dim' : '';
     const icon = L.divIcon({ className: '', html: `<div class="pin ${cls}">${idx.map(i => i + 1).join('·')}</div>`, iconSize: null, iconAnchor: [15, 15] });
-    const m = L.marker(P[pid], { icon, riseOnHover: true, zIndexOffset: cls === 'sel' ? 1000 : cls === 'from' ? 900 : 0 }).addTo(dayLayer);
+    const m = L.marker(LL[pid], { icon, riseOnHover: true, zIndexOffset: cls === 'sel' ? 1000 : cls === 'from' ? 900 : 0 }).addTo(dayLayer);
     m.on('click', () => focusStep(idx.find(i => i > activeIdx) ?? idx[0]));
     for (const i of idx) markers[i] = m;
   }
@@ -273,7 +276,7 @@ function render(dayId) {
   const items = day.steps.map((s, i) => {
     const f = legOf(day, i), prev = i ? day.steps[i - 1].p : null, lt = light(s.t);
     const meta = s.m ? `${MODE[s.m]}${f ? ` · ≈ ${f.properties.min} хв, ${f.properties.km} км${f.properties.curvy ? ' (з урахуванням серпантину)' : ''}` : ''}` : 'старт';
-    const alt = [].concat(s.alt || []).map(a => `<a class="btn" href="${esc(gmaps(prev, { ...s, p: a }))}" target="_blank" rel="noopener" title="${esc(P[a][2])}">P · ${esc(P[a][3] || 'інший паркінг')}</a>`).join('');
+    const alt = [].concat(s.alt || []).map(a => `<a class="btn" href="${esc(gmaps(prev, { ...s, p: a }))}" target="_blank" rel="noopener" title="${esc(P[a][2])}">${esc(P[a][3] || P[a][2])}</a>`).join('');
     let sun = '';
     if (!sunShown && mins(s.t) >= SUN_SET && mins(s.t) < 23 * 60) {
       sunShown = true;
@@ -290,7 +293,7 @@ function render(dayId) {
   });
   $('list').innerHTML = (missing ? '<div class="warn">Маршрути ще не прораховано (сірі лінії — прямі). Запустіть build-routes.mjs.</div>' : '') + items.join('') +
     `<div class="legend"><span><i style="border-color:${css('--car')}"></i>машина</span><span><i style="border-top-style:dashed;border-color:${css('--walk')}"></i>пішки</span><span><i style="border-top-style:dotted;border-color:${css('--fun')}"></i>фунікулер</span><span><i style="border-color:${css('--taxi')}"></i>таксі</span><span><i style="border-color:${css('--night')}"></i>після ${esc(T.sun.dark)} (темно)</span><span><i style="border-color:${css('--ztl')};border-top-width:8px;opacity:.5"></i>ZTL</span></div>
-     <p class="st-meta" style="padding:0 4px">У Неаполі — лише критий паркінг; в Амальфі й Позітано можна відкритий (кнопки «P · …»), у машині нічого не лишайте. Карта © OpenStreetMap, маршрути © openrouteservice.org.</p>`;
+     <p class="st-meta" style="padding:0 4px">У Неаполі — лише критий паркінг; в Амальфі й Позітано можна відкритий (кнопки «P · …»), у машині нічого не лишайте. Кнопки «Або: …» — інші піцерії поруч, маршрут туди з попереднього кроку. Карта © OpenStreetMap, маршрути © openrouteservice.org.</p>`;
   $('list').scrollTop = 0;
   updateNav();
   fitDay();
@@ -300,7 +303,7 @@ function render(dayId) {
 function fitDay() {
   let ids = current.steps.map(s => s.p).filter(p => p !== 'nola' && p !== 'nap');
   if (ids.length < 2) ids = current.steps.map(s => s.p);
-  const bounds = L.latLngBounds(ids.map(p => P[p]));
+  const bounds = L.latLngBounds(ids.map(p => LL[p]));
   map.fitBounds(bounds, { paddingTopLeft: [40, 90], paddingBottomRight: [40, sheetVisible() + 30], maxZoom: 16 });
 }
 
@@ -332,7 +335,7 @@ function focusStep(i, fromList) {
   document.querySelectorAll('#list li[data-i]').forEach(li => li.classList.toggle('active', +li.dataset.i === i));
   if (snap === 2) setSnap(1);
   drawMap(); updateNav();
-  const s = current.steps[i], ll = P[s.p];
+  const s = current.steps[i], ll = LL[s.p];
   const pts = i > 0 && s.m ? legLatLngs(current, i) : [ll];
   const b = L.latLngBounds(pts);
   map.fitBounds(b.pad(.05), { paddingTopLeft: [30, 110], paddingBottomRight: [30, sheetVisible() + 30], maxZoom: pts.length > 1 ? 17 : 16, animate: true });

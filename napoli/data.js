@@ -1,6 +1,7 @@
 // Дані поїздки «Неаполь».
 // Точки: [lat, lng, "назва"]. Кроки: p — точка, t — час, m — як дістатися до неї
-// (car — машина, walk — пішки, fun — фунікулер, taxi — таксі), via — проміжні точки для машини
+// (car — машина, walk — пішки, fun — фунікулер, taxi — таксі), via — проміжні точки для машини.
+// Точка може мати 4-й елемент — підпис кнопки-альтернативи, і 5-й — що шукати в Google Maps замість координат.
 // (ті самі йдуть і в ORS, і в посилання Google Maps), alt — запасна точка, opt — необов'язковий крок.
 // Геометрію ZTL наприкінці файлу згенеровано з OpenStreetMap: node tools/ztl-from-osm.mjs
 var TRIP = {
@@ -14,8 +15,8 @@ var TRIP = {
     sixtp3:    [40.876903, 14.282997, 'Аеропорт, повернення Sixt: підземний паркінг P3'],
     morelli:   [40.832796, 14.243351, 'Parking Quick Morelli — критий, ключі у вас'],
     kerbaker:  [40.843108, 14.232993, 'Garage Kerbaker — критий, ключі персоналу'],
-    gepark:    [40.846755, 14.233617, 'Запасний критий гараж Gepark, 24/7', 'Gepark (критий)'],
-    porzio:    [40.830924, 14.244391, 'Обід: Errico Porzio Lungomare (до 16:00)'],
+    gepark:    [40.846755, 14.233617, 'Запасний критий гараж Gepark, 24/7', 'P · Gepark (критий)'],
+    porzio:    [40.830924, 14.244391, 'Обід: Errico Porzio Lungomare (до 16:00)', 'Або: Porzio', 'Errico Porzio Lungomare, Via Partenope 11, Napoli'],
     furchetta: [40.835920, 14.247136, 'Обід: Na Bona Furchetta'],
     ovo:       [40.828316, 14.247604, "Castel dell'Ovo (можливо, на реставрації)"],
     gigante:   [40.829721, 14.250088, 'Fontana del Gigante'],
@@ -26,8 +27,15 @@ var TRIP = {
     fuga:      [40.842545, 14.233545, 'Фунікулер Centrale, верхня станція Piazza Fuga'],
     elmo:      [40.844452, 14.238895, "Castel Sant'Elmo (до 18:30, вт вихідний)"],
     belv:      [40.844082, 14.240820, 'Belvedere San Martino'],
-    soldino:   [40.837757, 14.247986, 'Вечеря: Dal Soldino (з 19:00)'],
-    vanv:      [40.844027, 14.231241, 'Вечеря: Trattoria Vanvitelli (з 19:30)'],
+    soldino:   [40.837757, 14.247986, 'Вечеря: Dal Soldino (з 19:00)', 'Або: Dal Soldino', 'Dal Soldino, Via Carlo De Cesare 59, Napoli'],
+    umberto:   [40.834770, 14.241208, 'Піцерія Umberto (з 1916), Via Alabardieri 30 — піца ~10–13 €', 'Або: Umberto', 'Pizzeria Umberto, Via Alabardieri 30, Napoli'],
+    sorbmare:  [40.831717, 14.241749, 'Піцерія Sorbillo Lievito Madre al Mare, Via Partenope 1 — маргарита ~8 €', 'Або: Sorbillo на набережній', 'Gino Sorbillo Lievito Madre al Mare, Via Partenope 1, Napoli'],
+    salvo:     [40.833353, 14.239004, 'Піцерія Francesco & Salvatore Salvo, Riviera di Chiaia 271', 'Або: Salvo', 'Pizzeria Salvo, Riviera di Chiaia 271, Napoli'],
+    rafbon:    [40.842484, 14.226608, 'Піцерія Raf Bonetta, Via Cimarosa 144 (Vomero) — маргарита ~7,50–8 €', 'Або: Raf Bonetta', 'Raf Bonetta Pizzeria, Via Domenico Cimarosa 144, Napoli'],
+    acunzo:    [40.842810, 14.232342, 'Піцерія Acunzo 1964, Via Cimarosa (Vomero)', 'Або: Acunzo', 'Pizzeria Acunzo, Via Domenico Cimarosa, Napoli'],
+    sorbvom:   [40.844038, 14.231271, 'Casa della Pizza Sorbillo, Piazza Vanvitelli (Vomero)', 'Або: Sorbillo Vomero', 'Casa della Pizza Gino Sorbillo, Piazza Vanvitelli 9, Napoli'],
+    frigg:     [40.842822, 14.232822, 'Friggitoria Vomero, Via Cimarosa 44 — смажене, перекус', 'Перекус: Friggitoria', 'Friggitoria Vomero, Via Domenico Cimarosa 44, Napoli'],
+    vanv:      [40.844027, 14.231241, 'Вечеря: Trattoria Vanvitelli (з 19:30)', 'Або: Trattoria Vanvitelli'],
     stone:     [40.835858, 14.241304, 'Stone Island, Via Gaetano Filangieri 21 (Palazzo Fusco)'],
     pmarg:     [40.838120, 14.234698, 'Фунікулер Chiaia, нижня станція Parco Margherita'],
     cimar:     [40.842323, 14.232023, 'Фунікулер Chiaia, верхня станція Cimarosa'],
@@ -42,9 +50,9 @@ var TRIP = {
     ravpark:   [40.651189, 14.614534, 'Ravello — підземний паркінг (OSM)'],
     cimbrone:  [40.644141, 14.611072, 'Ravello, Villa Cimbrone (опц.)'],
     mandara:   [40.631065, 14.484455, 'Паркінг Mandara, Позітано, ~€10/год'],
-    liparlati: [40.628812, 14.488917, 'Позітано: підземний Parcheggio Liparlati (OSM)', 'Liparlati (підземний)'],
-    russo:     [40.630020, 14.486200, 'Позітано: відкритий Parcheggio Russo біля Piazza dei Mulini (OSM)', 'Russo (відкритий)'],
-    amalport:  [40.633367, 14.601653, 'Амальфі: відкритий паркінг у порту (Berma Portuale), ~3–5 €/год (OSM)', 'Порт (відкритий)'],
+    liparlati: [40.628812, 14.488917, 'Позітано: підземний Parcheggio Liparlati (OSM)', 'P · Liparlati (підземний)'],
+    russo:     [40.630020, 14.486200, 'Позітано: відкритий Parcheggio Russo біля Piazza dei Mulini (OSM)', 'P · Russo (відкритий)'],
+    amalport:  [40.633367, 14.601653, 'Амальфі: відкритий паркінг у порту (Berma Portuale), ~3–5 €/год (OSM)', 'P · Порт (відкритий)'],
     spiaggia:  [40.627803, 14.486963, 'Spiaggia Grande'],
     lauro:     [40.627621, 14.378133, 'Паркінг Achille Lauro, критий, €2–3/год'],
     tasso:     [40.626229, 14.375645, 'Piazza Tasso']
@@ -69,7 +77,7 @@ var TRIP = {
     { id: 'pt-a', tab: 'Пт А · Morelli', steps: [
       { p: 'nap', t: '12:00', note: 'Стійка Sixt — у залі прильоту. Авто видають на паркінгу Sixt / P3, ідіть за знаками «SIXT parking».' },
       { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр. ZTL Morelli у п’ятницю не діє. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
-      { p: 'porzio', t: '13:10', m: 'walk', note: 'Обід, кухня до 16:00.' },
+      { p: 'porzio', t: '13:10', m: 'walk', alt: ['umberto', 'sorbmare'], note: 'Обід, кухня до 16:00. Інші піцерії поруч — кнопки «Або: …».' },
       { p: 'ovo', t: '14:00', m: 'walk' },
       { p: 'gigante', t: '14:30', m: 'walk' },
       { p: 'pleb', t: '14:45', m: 'walk' },
@@ -81,7 +89,7 @@ var TRIP = {
       { p: 'belv', t: '17:15', m: 'walk' },
       { p: 'fuga', t: '18:00', m: 'walk' },
       { p: 'augusteo', t: '18:10', m: 'fun' },
-      { p: 'soldino', t: '19:00', m: 'walk' },
+      { p: 'soldino', t: '19:00', m: 'walk', alt: ['sorbmare', 'umberto'] },
       { p: 'morelli', t: '20:30', m: 'walk', note: 'Темно: йдіть людною Via Chiaia → Piazza dei Martiri, не провулками. Або таксі, ~5 хв.' },
       { p: 'nola', t: '21:10', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв. Виїзд тим самим шляхом: Galleria della Vittoria → Via Acton → Via Marina.' }
     ]},
@@ -89,7 +97,7 @@ var TRIP = {
     { id: 'pt-sunset', tab: 'Пт А · захід', steps: [
       { p: 'nap', t: '12:00', note: 'Варіант А з підйомом до Sant’Elmo на захід сонця (16:37). Стійка Sixt — у залі прильоту, авто — за знаками «SIXT parking».' },
       { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр. ZTL Morelli у п’ятницю не діє. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
-      { p: 'porzio', t: '13:10', m: 'walk', note: 'Обід, кухня до 16:00.' },
+      { p: 'porzio', t: '13:10', m: 'walk', alt: ['umberto', 'sorbmare'], note: 'Обід, кухня до 16:00. Інші піцерії поруч — кнопки «Або: …».' },
       { p: 'ovo', t: '14:00', m: 'walk' },
       { p: 'gigante', t: '14:30', m: 'walk' },
       { p: 'pleb', t: '14:45', m: 'walk' },
@@ -101,7 +109,7 @@ var TRIP = {
       { p: 'belv', t: '17:00', m: 'walk', note: 'Безкоштовно, відкрито завжди. Місто засвічується ~17:00–17:30.' },
       { p: 'fuga', t: '17:35', m: 'walk' },
       { p: 'augusteo', t: '17:45', m: 'fun', note: 'До вечері ~1 год: Galleria Umberto, Via Toledo — людно й освітлено.' },
-      { p: 'soldino', t: '19:00', m: 'walk' },
+      { p: 'soldino', t: '19:00', m: 'walk', alt: ['sorbmare', 'umberto'] },
       { p: 'morelli', t: '20:30', m: 'walk', note: 'Темно: йдіть людною Via Chiaia → Piazza dei Martiri, не провулками. Або таксі, ~5 хв.' },
       { p: 'nola', t: '21:10', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв. Виїзд тим самим шляхом: Galleria della Vittoria → Via Acton → Via Marina.' }
     ]},
@@ -109,21 +117,37 @@ var TRIP = {
     { id: 'pt-stone', tab: 'Пт · Stone Island', steps: [
       { p: 'nap', t: '12:00', note: 'Morelli → обід → Stone Island → фунікулер Chiaia → Sant’Elmo на захід → вечеря → назад набережною. Стійка Sixt — у залі прильоту, авто — за знаками «SIXT parking».' },
       { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр. ZTL Morelli у п’ятницю не діє. Машина стоїть тут до вечора. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
-      { p: 'porzio', t: '13:10', m: 'walk', note: 'Обід, кухня до 16:00.' },
+      { p: 'porzio', t: '13:10', m: 'walk', alt: ['umberto', 'sorbmare'], note: 'Обід, кухня до 16:00. Інші піцерії поруч — кнопки «Або: …».' },
       { p: 'stone', t: '14:20', m: 'walk', note: 'Закладайте ~40 хв. Години роботи не підтверджено — перевірте на stoneisland.com (store locator).' },
       { p: 'pmarg', t: '15:10', m: 'walk', note: 'Фунікулер Chiaia: 7:00–2:00 у пт (OSM), квиток як на метро.' },
       { p: 'cimar', t: '15:20', m: 'fun' },
-      { p: 'elmo', t: '15:35', m: 'walk', note: 'Вгору ~10 хв. На стінах до заходу о 16:37. Останній вхід може бути раніше за 18:30 — перевірте на касі.' },
+      { p: 'elmo', t: '15:35', m: 'walk', alt: ['frigg'], note: 'Вгору ~10 хв. Перекус дорогою — Friggitoria на Via Cimarosa. На стінах до заходу о 16:37. Останній вхід може бути раніше за 18:30 — перевірте на касі.' },
       { p: 'belv', t: '17:00', m: 'walk', note: 'Безкоштовно, відкрито завжди. Місто засвічується ~17:00–17:30.' },
       { p: 'fuga', t: '17:30', m: 'walk' },
       { p: 'augusteo', t: '17:40', m: 'fun' },
       { p: 'galleria', t: '17:45', m: 'walk', note: 'Різдвяна ялинка й ілюмінація.' },
       { p: 'pleb', t: '18:15', m: 'walk' },
-      { p: 'soldino', t: '19:00', m: 'walk' },
+      { p: 'soldino', t: '19:00', m: 'walk', alt: ['sorbmare', 'umberto'] },
       { p: 'gigante', t: '20:35', m: 'walk', note: 'Назад набережною: Via Santa Lucia → Via Partenope — людно й освітлено, тримайтеся набережної.' },
       { p: 'ovo', t: '20:45', m: 'walk', note: 'Увечері замок закритий, але міст і Borgo Marinari підсвічені — гарні фото.' },
       { p: 'morelli', t: '21:05', m: 'walk' },
       { p: 'nola', t: '21:45', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв. Виїзд: Galleria della Vittoria → Via Acton → Via Marina.' }
+    ]},
+
+    { id: 'pt-vomero', tab: 'Пт · Stone + Vomero', steps: [
+      { p: 'nap', t: '12:00', note: 'Як «Пт · Stone Island», але вечеря нагорі у Vomero, а вниз — фунікулером Chiaia. Стійка Sixt — у залі прильоту, авто — за знаками «SIXT parking».' },
+      { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр. ZTL Morelli у п’ятницю не діє. Машина стоїть тут до вечора. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
+      { p: 'porzio', t: '13:10', m: 'walk', alt: ['umberto', 'sorbmare'], note: 'Обід, кухня до 16:00. Інші піцерії поруч — кнопки «Або: …».' },
+      { p: 'stone', t: '14:20', m: 'walk', note: 'Закладайте ~40 хв. Години роботи не підтверджено — перевірте на stoneisland.com (store locator).' },
+      { p: 'pmarg', t: '15:10', m: 'walk', note: 'Фунікулер Chiaia: 7:00–2:00 у пт (OSM).' },
+      { p: 'cimar', t: '15:20', m: 'fun' },
+      { p: 'elmo', t: '15:35', m: 'walk', alt: ['frigg'], note: 'Вгору ~10 хв. На стінах до заходу о 16:37. Останній вхід може бути раніше за 18:30 — перевірте на касі.' },
+      { p: 'belv', t: '17:00', m: 'walk', note: 'Місто засвічується ~17:00–17:30. До вечері ~1,5 год: Via Scarlatti / Via Luca Giordano — пішохідні, людні, шопінг.' },
+      { p: 'rafbon', t: '19:00', m: 'walk', alt: ['acunzo', 'sorbvom'], note: 'Вечеря у Vomero. Ціни й години — з гідів, перевірте в Google Maps; у пт увечері краще забронювати.' },
+      { p: 'cimar', t: '20:30', m: 'walk' },
+      { p: 'pmarg', t: '20:35', m: 'fun' },
+      { p: 'morelli', t: '20:55', m: 'walk', note: 'Темно: освітленими вулицями Chiaia (Via dei Mille → Piazza dei Martiri), не провулками. Або таксі, ~5 хв.' },
+      { p: 'nola', t: '21:35', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв. Виїзд: Galleria della Vittoria → Via Acton → Via Marina.' }
     ]},
 
     { id: 'pt-b', tab: 'Пт Б · Vomero', steps: [
@@ -141,7 +165,7 @@ var TRIP = {
       { p: 'fuga', t: '15:55', m: 'fun' },
       { p: 'elmo', t: '16:20', m: 'walk', note: 'Захід сонця ~16:40.' },
       { p: 'belv', t: '17:20', m: 'walk', note: 'До вечері ~2 год. Після заходу ви у Vomero — спокійний район; Via Scarlatti / Via Luca Giordano — пішохідні, людні, шопінг.' },
-      { p: 'vanv', t: '19:30', m: 'walk' },
+      { p: 'vanv', t: '19:30', m: 'walk', alt: ['rafbon', 'acunzo', 'sorbvom'] },
       { p: 'kerbaker', t: '21:00', m: 'walk' },
       { p: 'nola', t: '21:40', m: 'car', note: 'Через Tangenziale (в’їзд Arenella) → A1/A16 → Нола, ~40 хв.' }
     ]},
@@ -149,7 +173,7 @@ var TRIP = {
     { id: 'pt-c', tab: 'Пт + центр', steps: [
       { p: 'nap', t: '12:00', note: 'Варіант А + історичний центр між Galleria і Sant’Elmo.' },
       { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
-      { p: 'porzio', t: '13:10', m: 'walk', note: 'Обід, кухня до 16:00.' },
+      { p: 'porzio', t: '13:10', m: 'walk', alt: ['umberto', 'sorbmare'], note: 'Обід, кухня до 16:00. Інші піцерії поруч — кнопки «Або: …».' },
       { p: 'ovo', t: '14:00', m: 'walk' },
       { p: 'gigante', t: '14:30', m: 'walk' },
       { p: 'pleb', t: '14:45', m: 'walk' },
@@ -163,7 +187,7 @@ var TRIP = {
       { p: 'belv', t: '18:10', m: 'walk' },
       { p: 'fuga', t: '18:30', m: 'walk' },
       { p: 'augusteo', t: '18:40', m: 'fun' },
-      { p: 'soldino', t: '19:00', m: 'walk' },
+      { p: 'soldino', t: '19:00', m: 'walk', alt: ['sorbmare', 'umberto'] },
       { p: 'morelli', t: '20:30', m: 'walk', note: 'Темно: йдіть людною Via Chiaia → Piazza dei Martiri, не провулками. Або таксі, ~5 хв.' },
       { p: 'nola', t: '21:10', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв, тим самим шляхом через Via Marina.' }
     ]},
