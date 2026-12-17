@@ -28,6 +28,9 @@ var TRIP = {
     belv:      [40.844082, 14.240820, 'Belvedere San Martino'],
     soldino:   [40.837757, 14.247986, 'Вечеря: Dal Soldino (з 19:00)'],
     vanv:      [40.844027, 14.231241, 'Вечеря: Trattoria Vanvitelli (з 19:30)'],
+    stone:     [40.835858, 14.241304, 'Stone Island, Via Gaetano Filangieri 21 (Palazzo Fusco)'],
+    pmarg:     [40.838120, 14.234698, 'Фунікулер Chiaia, нижня станція Parco Margherita'],
+    cimar:     [40.842323, 14.232023, 'Фунікулер Chiaia, верхня станція Cimarosa'],
     gesu:      [40.846969, 14.251772, 'Piazza del Gesù Nuovo'],
     chiara:    [40.847226, 14.252638, 'Santa Chiara (клуатр до 17:00)'],
     gregorio:  [40.8500, 14.2577, 'Via San Gregorio Armeno (вертепи)'],
@@ -101,6 +104,26 @@ var TRIP = {
       { p: 'soldino', t: '19:00', m: 'walk' },
       { p: 'morelli', t: '20:30', m: 'walk', note: 'Темно: йдіть людною Via Chiaia → Piazza dei Martiri, не провулками. Або таксі, ~5 хв.' },
       { p: 'nola', t: '21:10', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв. Виїзд тим самим шляхом: Galleria della Vittoria → Via Acton → Via Marina.' }
+    ]},
+
+    { id: 'pt-stone', tab: 'Пт · Stone Island', steps: [
+      { p: 'nap', t: '12:00', note: 'Morelli → обід → Stone Island → фунікулер Chiaia → Sant’Elmo на захід → вечеря → назад набережною. Стійка Sixt — у залі прильоту, авто — за знаками «SIXT parking».' },
+      { p: 'morelli', t: '13:00', m: 'car', via: ['marinaIn', 'actonIn'], note: 'Via Marina → Via Acton → Galleria della Vittoria, НЕ через центр. ZTL Morelli у п’ятницю не діє. Машина стоїть тут до вечора. Коротка ділянка Tangenziale платна (~1 €): на пункті оплати — смуга для картки/готівки, не «Telepass».' },
+      { p: 'porzio', t: '13:10', m: 'walk', note: 'Обід, кухня до 16:00.' },
+      { p: 'stone', t: '14:20', m: 'walk', note: 'Закладайте ~40 хв. Години роботи не підтверджено — перевірте на stoneisland.com (store locator).' },
+      { p: 'pmarg', t: '15:10', m: 'walk', note: 'Фунікулер Chiaia: 7:00–2:00 у пт (OSM), квиток як на метро.' },
+      { p: 'cimar', t: '15:20', m: 'fun' },
+      { p: 'elmo', t: '15:35', m: 'walk', note: 'Вгору ~10 хв. На стінах до заходу о 16:37. Останній вхід може бути раніше за 18:30 — перевірте на касі.' },
+      { p: 'belv', t: '17:00', m: 'walk', note: 'Безкоштовно, відкрито завжди. Місто засвічується ~17:00–17:30.' },
+      { p: 'fuga', t: '17:30', m: 'walk' },
+      { p: 'augusteo', t: '17:40', m: 'fun' },
+      { p: 'galleria', t: '17:45', m: 'walk', note: 'Різдвяна ялинка й ілюмінація.' },
+      { p: 'pleb', t: '18:15', m: 'walk' },
+      { p: 'soldino', t: '19:00', m: 'walk' },
+      { p: 'gigante', t: '20:35', m: 'walk', note: 'Назад набережною: Via Santa Lucia → Via Partenope — людно й освітлено, тримайтеся набережної.' },
+      { p: 'ovo', t: '20:45', m: 'walk', note: 'Увечері замок закритий, але міст і Borgo Marinari підсвічені — гарні фото.' },
+      { p: 'morelli', t: '21:05', m: 'walk' },
+      { p: 'nola', t: '21:45', m: 'car', via: ['actonOut', 'voltaOut'], note: '~40 хв. Виїзд: Galleria della Vittoria → Via Acton → Via Marina.' }
     ]},
 
     { id: 'pt-b', tab: 'Пт Б · Vomero', steps: [

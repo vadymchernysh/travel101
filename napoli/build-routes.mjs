@@ -8,7 +8,8 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const TRIP = require('./data.js');
-const FUN = JSON.parse(readFileSync(new URL('./tools/src/funicular-centrale.json', import.meta.url), 'utf8')).coordinates;
+const FUN = JSON.parse(readFileSync(new URL('./tools/src/funicular-centrale.json', import.meta.url), 'utf8')).coordinates;   // Augusteo → Fuga
+const FUN_CHIAIA = JSON.parse(readFileSync(new URL('./tools/src/funicular-chiaia.json', import.meta.url), 'utf8')).coordinates;  // Parco Margherita → Cimarosa
 const here = f => new URL(f, import.meta.url);               // шляхи відносно папки скрипта
 const keyFile = ['./.ors_key', '../.ors_key'].map(here).find(u => existsSync(u));
 const KEY = (process.env.ORS_KEY || (keyFile ? readFileSync(keyFile, 'utf8') : '')).trim();
@@ -88,9 +89,11 @@ const cache = new Map();
 async function leg(dayId, from, to, step) {
   const a = pt(from), b = pt(to);
   if (step.m === 'fun') {
-    const up = from === 'augusteo';
-    const line = up ? FUN : [...FUN].reverse();
-    return { line, km: 0.8, min: 5, roads: ['Funicolare Centrale'] };
+    const chiaia = [from, to].some(p => p === 'pmarg' || p === 'cimar');
+    const track = chiaia ? FUN_CHIAIA : FUN;
+    const up = from === 'augusteo' || from === 'pmarg';
+    const line = up ? track : [...track].reverse();
+    return chiaia ? { line, km: 0.5, min: 5, roads: ['Funicolare di Chiaia'] } : { line, km: 0.8, min: 5, roads: ['Funicolare Centrale'] };
   }
   const profile = step.m === 'walk' ? 'foot-walking' : 'driving-car';
   const coords = [ll(a), ...(step.via || []).map(v => ll(TRIP.via[v])), ll(b)];
