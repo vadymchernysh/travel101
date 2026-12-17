@@ -79,6 +79,11 @@ async function ors(profile, coords, avoid) {
   throw new Error('ORS: забагато запитів (429)');
 }
 
+// ORS рахує серпантин узбережжя як звичайну дорогу. На SS163 й дорогах до Равелло/Позітано
+// реальний час у ~1,6 раза більший (вузько, автобуси, повороти) — множимо час цих ділянок.
+const SERPENTINE = /SS163|Amalfitana|Meta Amalfi|SR373|Cigliano|Via della Repubblica|SP1\b|Strada Provinciale 1\b|Via Pasitea|Cristoforo Colombo|Guglielmo Marconi|Pantaleone Comite|Mortora San Liborio|SP255/;
+const SLOW = 1.6;
+
 const cache = new Map();
 async function leg(dayId, from, to, step) {
   const a = pt(from), b = pt(to);
@@ -94,12 +99,19 @@ async function leg(dayId, from, to, step) {
   if (!cache.has(key)) {
     const f = await ors(profile, coords, avoid);
     const roads = [];
-    for (const s of f.properties.segments) for (const st of s.steps)
+    let sec = 0, curvy = 0;
+    for (const s of f.properties.segments) for (const st of s.steps) {
       if (st.name && st.name !== '-' && st.distance > 150 && roads.at(-1) !== st.name) roads.push(st.name);
+      const slow = profile === 'driving-car' && SERPENTINE.test(st.name || '');
+      sec += st.duration * (slow ? SLOW : 1);
+      if (slow) curvy += st.duration;
+    }
     cache.set(key, {
       line: f.geometry.coordinates.map(([x, y]) => [+x.toFixed(6), +y.toFixed(6)]),
       km: +(f.properties.summary.distance / 1000).toFixed(1),
-      min: Math.round(f.properties.summary.duration / 60),
+      min: Math.round(sec / 60),                                   // з поправкою на серпантин
+      minOrs: Math.round(f.properties.summary.duration / 60),      // як порахував ORS
+      curvy: curvy > 300,                                          // >5 хв серпантину
       roads,
       allNames: f.properties.segments.flatMap(s => s.steps.map(st => st.name || ''))
     });
@@ -113,7 +125,7 @@ for (const day of TRIP.days) {
     const s = day.steps[i], from = day.steps[i - 1].p;
     if (!s.m) continue;
     const r = await leg(day.id, from, s.p, s);
-    process.stdout.write(`${day.id} #${i + 1} ${from} → ${s.p} [${s.m}] ${r.km} км, ${r.min} хв${s.m === 'car' || s.m === 'taxi' ? ' · ' + r.roads.slice(0, 8).join(' → ') : ''}\n`);
+    process.stdout.write(`${day.id} #${i + 1} ${from} → ${s.p} [${s.m}] ${r.km} км, ${r.min} хв${r.curvy ? ` (ORS ${r.minOrs})` : ''}${s.m === 'car' || s.m === 'taxi' ? ' · ' + r.roads.slice(0, 8).join(' → ') : ''}\n`);
     if (s.m === 'car') {
       const hits = ztlHits(r.line, day.id);
       if (hits.length) problems.push(`${day.id} #${i + 1} ${from} → ${s.p}: заходить у ${hits.join(', ')}`);
@@ -122,7 +134,7 @@ for (const day of TRIP.days) {
     }
     features.push({
       type: 'Feature',
-      properties: { day: day.id, i, mode: s.m, km: r.km, min: r.min, roads: r.roads.slice(0, 10) },
+      properties: { day: day.id, i, mode: s.m, km: r.km, min: r.min, minOrs: r.minOrs, curvy: r.curvy, roads: r.roads.slice(0, 10) },
       geometry: { type: 'LineString', coordinates: r.line }
     });
   }

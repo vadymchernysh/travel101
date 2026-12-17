@@ -147,25 +147,25 @@ var TRIP = {
 
     { id: 'sat', tab: 'Сб Амальфі', steps: [
       { p: 'nola', t: '8:30' },
-      { p: 'luna', t: '10:15', m: 'car', via: ['vietri'], alt: ['amalport'], note: 'Без зупинок: A30 → Салерно → Vietri → SS163 узбережжям. За ORS ~1 год 10 хв, але на серпантині SS163 закладайте до 1,5 год. Тут можна й відкритий паркінг у порту (у машині нічого не лишайте).' },
+      { p: 'luna', t: '9:50', m: 'car', via: ['vietri'], alt: ['amalport'], note: 'Без зупинок: A30 → Салерно → Vietri → SS163 узбережжям, ~1 год 20 хв з урахуванням серпантину. Тут можна й відкритий паркінг у порту (у машині нічого не лишайте).' },
       { p: 'duomoa', t: '10:30', m: 'walk' },
       { p: 'atrani', t: '11:30', m: 'walk' },
       { p: 'luna', t: '13:30', m: 'walk' },
       { p: 'ravpark', t: '13:50', m: 'car', opt: true, note: 'Опціонально Равелло.' },
-      { p: 'cimbrone', t: '14:00', m: 'walk', opt: true },
-      { p: 'ravpark', t: '15:30', m: 'walk', opt: true },
-      { p: 'nola', t: '16:00', m: 'car', via: ['vietri'], note: 'Через Vietri / Салерно (без Равелло — так само з Luna Rossa). Краще виїхати о 15:30: захід о 16:37, серпантин SS163 до Vietri — засвітла.' }
+      { p: 'cimbrone', t: '14:05', m: 'walk', opt: true },
+      { p: 'ravpark', t: '15:30', m: 'walk', opt: true, note: 'Виїзд не пізніше 15:30: серпантин до Vietri (~45 хв) — засвітла, захід о 16:37.' },
+      { p: 'nola', t: '17:00', m: 'car', via: ['vietri'], note: 'Виїзд о 15:30, у Нолі ~17:00 (~1 год 30 хв з серпантином). Через Vietri → A3/A30. Без Равелло — так само з Luna Rossa.' }
     ]},
 
     { id: 'sun', tab: 'Нд Позітано+Сорренто', steps: [
       { p: 'nola', t: '8:30' },
-      { p: 'mandara', t: '10:00', m: 'car', via: ['ss145', 'meta', 'ss163'], alt: ['russo', 'liparlati'], note: 'Найшвидше за ORS: місцевими дорогами повз Везувій → Castellammare → SS145 → Meta → SS163, ~1 год 25 хв. Через A30 → A3 не швидше. Тут можна й відкритий паркінг (у машині нічого не лишайте). ZTL Позітано діє цілий рік: нижче Piazza dei Mulini машиною не їхати.' },
-      { p: 'spiaggia', t: '10:15', m: 'walk' },
+      { p: 'mandara', t: '10:05', m: 'car', via: ['ss145', 'meta', 'ss163'], alt: ['russo', 'liparlati'], note: 'Найшвидше за ORS: місцевими дорогами повз Везувій → Castellammare → SS145 → Meta → SS163, ~1 год 35 хв з урахуванням серпантину SS163. Через A30 → A3 не швидше. Тут можна й відкритий паркінг (у машині нічого не лишайте). ZTL Позітано діє цілий рік: нижче Piazza dei Mulini машиною не їхати.' },
+      { p: 'spiaggia', t: '10:20', m: 'walk' },
       { p: 'mandara', t: '14:15', m: 'walk' },
-      { p: 'lauro', t: '14:45', m: 'car', via: ['ss163', 'meta', 'aranci'], note: 'Під’їзд через Via degli Aranci → Via Correale, не через Piazza Tasso. Різдвяна ZTL Сорренто в неділю: 10–13 і з 19:30.' },
-      { p: 'tasso', t: '14:55', m: 'walk' },
+      { p: 'lauro', t: '15:00', m: 'car', via: ['ss163', 'meta', 'aranci'], note: 'Під’їзд через Via degli Aranci → Via Correale, не через Piazza Tasso. Різдвяна ZTL Сорренто в неділю: 10–13 і з 19:30.' },
+      { p: 'tasso', t: '15:10', m: 'walk' },
       { p: 'lauro', t: '17:50', m: 'walk' },
-      { p: 'nola', t: '18:00', m: 'car', note: 'Виїхати до 19:30 (ZTL Сорренто), у Нолі ~19:30. Дорогою заправитися до повного.' }
+      { p: 'nola', t: '19:10', m: 'car', note: 'Виїзд о 18:00 — до ZTL Сорренто (з 19:30), у Нолі ~19:10. Дорогою заправитися до повного.' }
     ]},
 
     { id: 'mon', tab: 'Пн', steps: [

@@ -272,7 +272,7 @@ function render(dayId) {
   let sunShown = false;
   const items = day.steps.map((s, i) => {
     const f = legOf(day, i), prev = i ? day.steps[i - 1].p : null, lt = light(s.t);
-    const meta = s.m ? `${MODE[s.m]}${f ? ` · ≈ ${f.properties.min} хв, ${f.properties.km} км` : ''}` : 'старт';
+    const meta = s.m ? `${MODE[s.m]}${f ? ` · ≈ ${f.properties.min} хв, ${f.properties.km} км${f.properties.curvy ? ' (з урахуванням серпантину)' : ''}` : ''}` : 'старт';
     const alt = [].concat(s.alt || []).map(a => `<a class="btn" href="${esc(gmaps(prev, { ...s, p: a }))}" target="_blank" rel="noopener" title="${esc(P[a][2])}">P · ${esc(P[a][3] || 'інший паркінг')}</a>`).join('');
     let sun = '';
     if (!sunShown && mins(s.t) >= SUN_SET && mins(s.t) < 23 * 60) {
