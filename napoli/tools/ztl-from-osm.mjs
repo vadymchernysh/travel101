@@ -24,7 +24,7 @@ function rings(ways) {
   }
   return out;
 }
-const features = d.elements.filter(e => e.type === 'relation' && e.bounds.minlat > 40.8).map(e => ({
+const features = d.elements.filter(e => e.type === 'relation' && e.bounds.minlat > 40.7).map(e => ({
   type: 'Feature',
   properties: { osm: 'relation/' + e.id, name: e.tags.name },
   geometry: { type: 'MultiPolygon', coordinates: rings(e.members.filter(m => m.type === 'way' && m.role !== 'inner')).map(r => [r]) }
